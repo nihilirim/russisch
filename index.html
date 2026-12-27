@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Russisch">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Russisch Karteikarten</title>
+<style>
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-sans-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7CA, U+A7D0-A7D1, U+A7D3, U+A7D5-A7D9, U+A7F2-A7FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/noto-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/noto-sans-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/noto-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7CA, U+A7D0-A7D1, U+A7D3, U+A7D5-A7D9, U+A7F2-A7FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/noto-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-sans-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7CA, U+A7D0-A7D1, U+A7D3, U+A7D5-A7D9, U+A7F2-A7FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/noto-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-sans-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-sans-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20, U+A0, U+100-130, U+132-151, U+154-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7CA, U+A7D0-A7D1, U+A7D3, U+A7D5-A7D9, U+A7F2-A7FF}
+@font-face{font-family:'Noto Sans';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/noto-sans-latin-700-normal.woff2) format('woff2');unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD}
+
+/* VOICE: ruhig, sachlich, ein Werkzeug ohne Dekor
+   IDEA: Karteikasten – weisse Karte auf ruhigem Grund, Fächer = Fortschritt
+   PICTURE: die Karte selbst, gross und zentriert; im Dashboard die Fortschrittsbalken je Kategorie
+   COLOUR and TYPE: gedämpftes Blau auf Weiss; Noto Sans (Kyrillisch und IPA)
+   LAYOUT: Tabs oben; Dashboard zweispaltig (Kategorien | Einstellungen), unter 760px gestapelt */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7fa,#12151b);--paper:light-dark(#ffffff,#1a1e26);--ink:light-dark(#1f2633,#e6e9ef);
+--mute:light-dark(#657086,#9ba4b4);--line:light-dark(#e1e6ee,#2a303b);--acc:light-dark(#40669c,#93b2de);
+--acc-soft:light-dark(#e7edf6,#222f47);--ok:light-dark(#3f7d55,#8ccb9f);--bad:light-dark(#b0564b,#e9a297);--track:light-dark(#edf1f6,#262c37);--tn:light-dark(#b24b5b,#e3949f);
+--acc-deep:light-dark(#2d4d7b,#bcd0ee);--mint:light-dark(#f8fafc,#1c212a);--shadow:light-dark(rgb(40 60 100/.07),rgb(0 0 0/.38));--glow:light-dark(#e5ecf6,#172033)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.ru,[lang=ru]{font-family:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit}
+a{color:var(--acc)}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header{padding-top:env(safe-area-inset-top)}
+.hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:0 max(3vw,16px,env(safe-area-inset-right)) 0 max(3vw,16px,env(safe-area-inset-left));min-height:60px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand .ru{font-size:22px;font-weight:600;color:var(--acc)}
+nav{display:flex;gap:4px}
+nav a{padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--mute);font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);background:var(--acc-soft)}
+nav a:focus-visible,button:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:28px max(3vw,16px,env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) max(3vw,16px,env(safe-area-inset-left))}
+h1{font-size:32px;line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:22px 0 8px}
+.sub{color:var(--mute);margin:0 0 22px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+/* dashboard */
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 22px}
+.stat b{display:block;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px}
+.dash{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.cathead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cathead h2{margin:0;margin-right:auto}
+.link{background:none;border:0;color:var(--acc);cursor:pointer;padding:8px 6px;min-height:36px}
+.cats{list-style:none;margin:0;padding:0}
+.cats li{border-top:1px solid var(--line)}
+.cats li.cgrp{border-top:0;padding:14px 4px 6px;font-size:13px;font-weight:600;color:var(--acc)}
+.cats .ghead{display:flex;align-items:center;gap:12px}
+.cats .gchk{width:18px;height:18px;accent-color:var(--acc);margin:0 0 0 0;cursor:pointer;flex:none}
+.cats .gtog{background:none;border:0;padding:0;font-size:15px;font-weight:600;color:inherit;display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;text-align:left}
+.cats .chev{display:inline-block;transition:transform .15s;font-size:13px}
+.cats .gtog[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.cats .gct{margin-left:auto;font-weight:400;color:var(--mute);font-size:12px;white-space:nowrap}
+.cats li.cgrp.closed small{display:none}
+.cats li.cgrp.tn{border-top:1px solid var(--line)}
+@media(max-width:600px){.cats .ghead{flex-wrap:wrap;row-gap:0}.cats .gct{margin-left:30px;width:100%;margin-top:-8px}}
+.cats li.cgrp.tn{color:var(--tn);margin-top:8px}
+.cats li.cgrp small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+.badge{display:inline-block;font-size:11px;line-height:1;padding:4px 8px;border-radius:999px;background:var(--track);color:var(--mute);margin-right:8px;vertical-align:1px;font-weight:600}
+.badge.tn{background:var(--tn);color:#fff}
+.cats .row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:6px 4px 10px}
+.cats input{width:18px;height:18px;accent-color:var(--acc);margin:0;cursor:pointer}
+.cats .nm{font-weight:500;background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:36px}
+.cats .nm::after{content:"Liste ansehen ›";font-weight:400;font-size:13px;color:var(--acc);opacity:0;transition:opacity .15s}
+.cats .row:hover .nm::after,.cats .nm:focus-visible::after{opacity:1}
+.cats .nm:hover{color:var(--acc)}
+@media(hover:none){.cats .nm::after{content:"›";opacity:1}}
+.cats .ct{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.bar{grid-column:2/4;height:6px;background:var(--track);border-radius:3px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .s{background:var(--acc)}.bar .b{background:color-mix(in srgb,var(--acc) 35%,transparent)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.opt{margin:0 0 18px}
+.opt>span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.seg{display:flex;background:var(--track);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg label{flex:1 1 0;text-align:center;padding:9px 8px;border-radius:8px;cursor:pointer;font-size:15px;min-height:42px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.seg input:not([type=number]){position:absolute;opacity:0;pointer-events:none}
+.seg label.cust{padding:4px 6px}
+.seg #numC{width:100%;min-width:0;max-width:7em;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;text-align:center;padding:0 4px;-moz-appearance:textfield}
+.seg #numC::-webkit-inner-spin-button,.seg #numC::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.seg #numC::placeholder{color:var(--mute)}
+.seg label.cust:has(input:checked) #numC{border-color:var(--acc);outline:none}
+.seg label:has(input:checked){background:var(--paper);box-shadow:0 1px 2px rgb(0 0 0/.12);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0f1b2c)}
+.btn.pri:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.reset{margin-top:14px;font-size:14px}
+.bk{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
+.bk summary{cursor:pointer;font-weight:600;font-size:16px;padding:14px 0 8px;min-height:44px;list-style-position:inside}
+.bk[open] summary{margin-bottom:4px}
+.bkrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.bkrow .btn{font-weight:500;font-size:15px;min-height:44px;padding:0 10px}
+#impPaste{display:grid;gap:8px;margin-bottom:8px}
+#impPaste[hidden]{display:none}
+#impText{width:100%;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink);resize:vertical}
+.mrg{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mute);cursor:pointer}
+.mrg input{width:18px;height:18px;accent-color:var(--acc);margin:1px 0 0;flex:none}
+#bkMsg.ok{color:var(--ok)}#bkMsg.err{color:var(--bad)}
+/* study */
+.top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.top .cnt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mute)}
+.prog{height:4px;background:var(--track);border-radius:2px;overflow:hidden;margin-bottom:22px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.stage{perspective:1600px;max-width:720px;margin:0 auto}
+.card{position:relative;height:clamp(330px,52vh,440px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.inner{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgb(0 0 0/.05),0 10px 30px -12px rgb(0 0 0/.18);display:grid;grid-template-rows:auto 1fr auto;padding:18px 22px}
+.face.back{transform:rotateY(180deg)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.meta .ru{font-size:16px}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:8px 0}
+.big-ru{font-size:clamp(38px,7.5vw,62px);line-height:1.25;font-weight:500;overflow-wrap:anywhere}
+.big-ru.m{font-size:clamp(28px,5.6vw,44px)}.big-ru.l{font-size:clamp(22px,4.2vw,32px)}
+.big-ru .pron{color:var(--mute);font-size:.62em;margin-inline-end:.15em}
+.big-de{font-size:clamp(28px,5vw,40px);line-height:1.2;font-weight:600;text-wrap:balance}
+.big-de small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:8px}
+.foot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ipa{font-size:19px;color:var(--mute);letter-spacing:.01em}
+.aud{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:14px}
+.say{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
+.say svg{width:16px;height:16px}
+.say:hover{border-color:var(--acc);color:var(--acc)}
+.aud a{padding:6px 8px;text-decoration:none}
+.hint{text-align:center;color:var(--mute);font-size:13px;margin:14px 0 0}
+.ctrl{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin:18px auto 0}
+.ctrl .btn.no{color:var(--bad)}.ctrl .btn.yes{color:var(--ok)}
+.ctrl .only{grid-column:1/3}
+.done{max-width:520px;margin:30px auto;text-align:center}
+.done .big{font-size:52px;font-weight:700;line-height:1}
+.done .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+/* reference */
+.ref{max-width:1040px}
+.tocg{display:grid;gap:8px;margin:0 0 26px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tocg div{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.tocg b{font-size:13px;color:var(--mute);font-weight:500;width:9.5em;flex:none}
+.tocg a{padding:4px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--ink)}
+.tocg a:hover{border-color:var(--acc);color:var(--acc)}
+h2.grp{font-size:15px;color:var(--acc);margin:30px 0 10px;font-weight:600}
+.pr{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;vertical-align:middle;margin-right:10px}
+.pr .ru{font-size:19px}.pr .tr{color:var(--mute);font-size:14px}.pr .de{font-size:14px}
+.pairs{display:flex;flex-direction:column;gap:4px}
+.numd{font-family:"Noto Naskh Arabic","Geeza Pro",serif;font-size:clamp(28px,5.5vw,38px);line-height:1.3;color:var(--acc);font-weight:600;letter-spacing:.04em}
+#bTable .numl{font-family:"Noto Naskh Arabic","Geeza Pro",serif;font-size:20px;color:var(--acc);margin-inline-start:8px}
+.plw{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.plw .ru{font-size:22px;color:var(--ink);line-height:1.4}
+.btop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.btop h1{margin:0;margin-right:auto}
+.bctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bctl input[type=search]{flex:1 1 240px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.bctl label{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;min-height:44px}
+.bctl input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+#bTable .ru{font-size:19px;line-height:1.4}
+#bTable .muted{color:var(--mute);font-size:14px}
+#bTable tr.vh td{background:var(--acc-soft);font-weight:600}
+.st{font-size:13px;white-space:nowrap}.st.s{color:var(--acc)}.st.b{color:var(--mute)}.st.n{color:var(--mute);opacity:.7}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.lt{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start}
+.lt .g{font-size:38px;line-height:1.3;grid-row:1/4;text-align:center;min-width:76px;padding:4px 6px}
+.lt .n{font-weight:600}.lt .n .ru{font-weight:400;color:var(--mute);margin-left:6px;font-size:17px}
+.lt .f{font-size:26px;color:var(--mute);font-family:"Times New Roman",Times,Georgia,serif;font-style:italic;letter-spacing:.08em}
+.lt .d{font-size:14px;color:var(--mute);grid-column:1/3}
+.lt .e{grid-column:1/3;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.mini{border:1px solid var(--line);background:var(--paper);border-radius:999px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;vertical-align:middle}
+.mini svg{width:14px;height:14px}
+.mini:hover{color:var(--acc);border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:500;background:color-mix(in srgb,var(--track) 60%,transparent)}
+td .ru{font-size:19px}
+.sign{font-size:34px;line-height:1.2}
+.ex{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;vertical-align:middle}
+.ex .ru{font-size:19px}
+.ex .tr{color:var(--mute);font-size:14px}
+.ex .de{font-size:14px}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+.sec h2{font-size:20px}
+.sec p{margin:0 0 10px;max-width:70ch}
+.sec ul{margin:0 0 10px;padding-left:20px}
+.sec li{margin:4px 0}
+.exl{list-style:none;padding:0;margin:8px 0 0}
+.exl li{padding:6px 0;border-top:1px dashed var(--line)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin:0 0 18px}
+.toc a{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-size:14px;color:var(--ink)}
+.digits{display:flex;flex-wrap:wrap;gap:8px}
+.digits span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 12px;text-align:center;min-width:56px}
+.digits b{display:block;font-size:28px;font-weight:400}
+.digits small{color:var(--mute)}
+/* ---- Themen Hocharabisch (grün) / Derja (rot): Flächen, Tiefe, Akzente ---- */
+body{background:radial-gradient(1100px 480px at 10% -10%,var(--glow) 0,transparent 65%),var(--bg);background-attachment:fixed;transition:background-color .25s}
+header{background:color-mix(in srgb,var(--paper) 85%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom-color:var(--line)}
+.brand .ru{display:inline-grid;place-items:center;height:36px;padding:0 11px 2px;border-radius:10px;background:var(--acc);color:light-dark(#fff,#111);font-size:18px;font-weight:700;line-height:1;letter-spacing:.02em}
+nav a{border-radius:999px;transition:background .15s,color .15s}
+nav a:hover{color:var(--acc-deep);background:color-mix(in srgb,var(--acc-soft) 55%,transparent)}
+nav a[aria-current=page]{color:var(--acc-deep);background:var(--acc-soft);font-weight:600}
+h1{color:var(--acc-deep);letter-spacing:-.01em}
+.panel,.sec,.tocg,.lt,table{border-color:var(--line);box-shadow:0 1px 2px var(--shadow),0 10px 26px -20px var(--shadow)}
+.panel,.sec{border-radius:16px}
+.sec h2{color:var(--acc-deep)}
+/* Untertabs Hocharabisch / Derja */
+.modetabs{display:flex;gap:6px;padding:5px;margin:0 0 22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;width:fit-content;max-width:100%;box-shadow:0 1px 2px var(--shadow)}
+.modetabs button{font:inherit;font-size:15px;font-weight:500;color:var(--mute);background:none;border:0;border-radius:10px;padding:9px 18px;cursor:pointer;display:flex;align-items:baseline;gap:7px;transition:background .15s,color .15s}
+.modetabs button small{font-size:12px;font-weight:400;opacity:.8}
+.modetabs button:hover{color:var(--ink);background:var(--mint)}
+.modetabs button .dot{width:9px;height:9px;border-radius:50%;align-self:center;flex:none}
+.modetabs button[data-mode=msa] .dot{background:light-dark(#4f8a6e,#8dc4a8)}
+.modetabs button[data-mode=tn] .dot{background:light-dark(#b24b5b,#e3949f)}
+.modetabs button[aria-selected=true]{color:var(--acc-deep);background:var(--acc-soft);font-weight:600}
+.modenote{margin:-4px 0 12px;font-size:13px;color:var(--mute)}
+:root[data-mode=tn] .opt-har{display:none}
+.stats{gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 16px;min-width:118px}
+.stat b{color:var(--acc-deep)}
+.cats li{border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.cats .row{border-radius:10px;padding-inline:8px;transition:background .15s}
+.cats .row:hover{background:var(--mint)}
+.cats input{accent-color:var(--acc)}
+.bar{height:6px;border-radius:999px}
+.bar .s{background:var(--acc)}
+.seg{background:var(--track);border-radius:11px}
+.seg label{border-radius:8px;transition:background .15s}
+.seg label:has(input:checked){color:var(--acc-deep);box-shadow:0 1px 2px var(--shadow)}
+.btn{border-radius:11px;border-color:var(--line);transition:transform .1s,box-shadow .15s,background .15s}
+.btn:hover:not(:disabled){box-shadow:0 4px 12px -8px var(--shadow)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111)}
+.btn.pri:hover:not(:disabled){background:var(--acc-deep);border-color:var(--acc-deep)}
+.ctrl .btn.yes{background:light-dark(#eaf4ed,#1f3126);border-color:light-dark(#cfe5d6,#2e4a38)}
+.ctrl .btn.no{background:light-dark(#f9eeed,#352423);border-color:light-dark(#efd8d5,#4f3330)}
+.prog{height:5px;border-radius:999px;background:var(--track)}
+.prog i{background:var(--acc);border-radius:999px}
+.face{border-radius:20px;border-color:var(--line);background:var(--paper);box-shadow:0 1px 2px var(--shadow),0 18px 40px -26px var(--shadow)}
+.face::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:color-mix(in srgb,var(--acc) 75%,transparent)}
+.face.back{background:linear-gradient(180deg,var(--mint) 0,var(--paper) 40%)}
+.say,.mini{border-color:var(--line);background:var(--mint)}
+.say:hover,.mini:hover{background:var(--acc-soft)}
+.tocg a,.toc a{border-color:var(--line);background:var(--mint)}
+.tocg a:hover,.toc a:hover{background:var(--acc-soft);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+th{background:var(--mint);color:var(--acc-deep)}
+.lt{border-radius:14px;transition:transform .15s,box-shadow .15s}
+.lt:hover{transform:translateY(-2px);box-shadow:0 12px 24px -18px var(--shadow)}
+.lt .g{color:var(--acc-deep);background:var(--mint);border-radius:10px}
+.digits span{background:var(--mint);border-color:var(--line)}
+.badge{background:var(--track);color:var(--mute)}
+.badge.tn{background:var(--acc-soft);color:var(--tn)}
+.bctl input[type=search],#impText{border-color:var(--line)}
+.bctl input[type=search]:focus,#impText:focus{outline:2px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+.done .big{color:var(--acc-deep)}
+@media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stat{min-width:0;padding:7px 8px;border-radius:10px}.stat b{font-size:17px}.stat span{font-size:10.5px;line-height:1.25;display:block}.stat .lg{display:none}
+  .modetabs{width:100%;margin-bottom:16px}.modetabs button{flex:1;justify-content:center;padding:10px 8px}.modetabs button small{display:none}}
+.cats li.cgrp{text-transform:uppercase;letter-spacing:.07em;font-size:12px;color:var(--acc-deep);padding:16px 4px 4px;border-top:0}
+.cats li.cgrp:first-child{padding-top:4px}
+.gen{font-weight:600;color:var(--acc-deep)}
+.alegend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);margin:-8px 0 16px}
+.alegend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.g0{--c:light-dark(#9fb6d6,#4a6386)}.g1{--c:light-dark(#d9a441,#b78a35)}.g2{--c:var(--acc)}.g3{--c:light-dark(#b9bfca,#566070)}
+.lt{border-left:4px solid var(--c)}
+.lt .grpl{display:block;font-size:12px;margin-top:4px;opacity:.85}
+[hidden]{display:none!important}
+#mstart{display:none}
+@media(max-width:600px){.stats{gap:8px 18px;margin-bottom:16px}.stat b{font-size:20px}.stat span{font-size:12px}.sub{margin-bottom:14px}}
+@media(max-width:760px){#settings{order:-1}#mstart{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);transition:transform .2s}#mstart.off{transform:translateY(120%)}#home{padding-bottom:84px}}
+@media(max-width:760px){.dash{grid-template-columns:minmax(0,1fr)}.hd{padding-block:6px}h1{font-size:26px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.ctrl{grid-template-columns:1fr 1fr}.face{padding:14px 14px}}
+@media(hover:none){.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.inner{transition:none}.prog i{transition:none}}
+</style>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hd">
+  <div class="brand"><span class="ru" lang="ru">Рус</span> Russisch-Karteikarten</div>
+  <nav>
+    <a href="#lernen" data-v="lernen">Lernen</a>
+    <a href="#alphabet" data-v="alphabet">Alphabet</a>
+    <a href="#grundlagen" data-v="grundlagen">Grundlagen</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============ LERNEN ============ -->
+<section id="v-lernen" data-view>
+  <div id="home">
+    <h1>Russisch</h1>
+    <p class="sub">Wähle Kategorien und Einstellungen, dann starte eine Lernrunde.</p>
+    <div class="stats" id="stats"></div>
+    <div class="dash">
+      <div class="panel">
+        <div class="cathead"><h2>Kategorien</h2><button class="link" id="all">Alle</button><button class="link" id="none">Keine</button></div>
+        <ul class="cats" id="cats"></ul>
+        <div class="legend"><span><i style="background:var(--acc)"></i>sicher (3× in Folge gewusst)</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,transparent)"></i>begonnen</span></div>
+      </div>
+      <div class="panel" id="settings">
+        <h2>Einstellungen</h2>
+        <div class="opt"><span>Lernrichtung</span><div class="seg">
+          <label><input type="radio" name="dir" value="ru" checked>Russisch → Deutsch</label>
+          <label><input type="radio" name="dir" value="de">Deutsch → Russisch</label></div></div>
+        <div class="opt"><span>Betonungszeichen (´) auf der Karte</span><div class="seg">
+          <label><input type="radio" name="har" value="1" checked>anzeigen</label>
+          <label><input type="radio" name="har" value="0">ausblenden</label></div></div>
+        <div class="opt"><span>Schwierigkeit (mehrere möglich)</span><div class="seg">
+          <label><input type="checkbox" name="lvl" value="1" checked>Leicht</label>
+          <label><input type="checkbox" name="lvl" value="2" checked>Mittel</label>
+          <label><input type="checkbox" name="lvl" value="3" checked>Schwer</label></div></div>
+        <div class="opt"><span>Anzahl Karten pro Runde</span><div class="seg">
+          <label><input type="radio" name="num" value="10">10</label>
+          <label><input type="radio" name="num" value="25">25</label>
+          <label><input type="radio" name="num" value="50" checked>50</label>
+          <label class="cust"><input type="radio" name="num" value="c" aria-label="eigene Anzahl"><input type="number" id="numC" min="1" max="9999" step="1" inputmode="numeric" placeholder="eigene" aria-label="eigene Anzahl Karten"></label></div></div>
+        <div class="opt"><span>Reihenfolge</span><div class="seg">
+          <label><input type="radio" name="ord" value="weak" checked>Schwache zuerst</label>
+          <label><input type="radio" name="ord" value="rand">Zufällig</label></div></div>
+        <div class="opt"><span>Aussprache abspielen</span><div class="seg">
+          <label><input type="radio" name="auto" value="0" checked>auf Klick</label>
+          <label><input type="radio" name="auto" value="1">automatisch</label></div></div>
+        <button class="btn pri wide" id="start">Lernen starten</button>
+        <p class="note" id="voiceNote"></p>
+        <details class="bk">
+          <summary>Fortschritt sichern</summary>
+          <p class="note" style="margin:0 0 10px">Speichert, welche Karten du kannst, und deine Einstellungen als JSON. Damit kannst du den Stand sichern oder auf ein anderes Gerät bzw. in einen anderen Browser übertragen.</p>
+          <div class="bkrow">
+            <button class="btn" id="expFile">Als Datei speichern</button>
+            <button class="btn" id="expCopy">JSON kopieren</button>
+          </div>
+          <div class="bkrow">
+            <button class="btn" id="impFileBtn">Datei importieren</button>
+            <input type="file" id="impFile" accept=".json,application/json" hidden>
+            <button class="btn" id="impPasteToggle">JSON einfügen</button>
+          </div>
+          <div id="impPaste" hidden>
+            <textarea id="impText" rows="4" placeholder="Hier den kopierten JSON-Text einfügen" aria-label="JSON zum Importieren"></textarea>
+            <button class="btn pri" id="impTextBtn">Importieren</button>
+          </div>
+          <label class="mrg"><input type="checkbox" id="impMerge" checked>Beim Import mit dem aktuellen Stand zusammenführen (der bessere Stand je Karte zählt)</label>
+          <p class="note" id="bkMsg" role="status" style="margin-top:8px"></p>
+        </details>
+        <button class="link reset" id="reset">Fortschritt zurücksetzen</button>
+        <p class="note" id="appver" style="margin-top:6px"></p>
+      </div>
+    </div>
+    <div id="mstart" class="off"><button class="btn pri wide" id="mstartBtn">Lernen starten</button></div>
+  </div>
+
+  <div id="browse" hidden>
+    <div class="btop"><button class="btn" id="bBack">← Übersicht</button><h1 id="bTitle"></h1><button class="btn pri" id="bLearn">Diese Kategorie lernen</button></div>
+    <div class="bctl">
+      <input type="search" id="bSearch" placeholder="Suchen (Deutsch oder Russisch)" aria-label="Wortliste durchsuchen">
+      <label><input type="checkbox" id="bHar" checked>Betonungszeichen</label>
+    </div>
+    <p class="note" id="bCount" style="margin:0 0 10px"></p>
+    <table class="stack" id="bTable"><thead><tr><th>Russisch</th><th>Lautschrift</th><th>Deutsch</th><th>Genus, Mehrzahl</th><th>Stufe</th><th>Stand</th><th>Anhören</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <div id="study" hidden>
+    <div class="top">
+      <button class="btn" id="quit">← Beenden</button>
+      <span class="cnt" id="cnt"></span>
+    </div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="stage">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Karte umdrehen">
+        <div class="inner"><div class="face front" id="front"></div><div class="face back" id="back"></div></div>
+      </div>
+    </div>
+    <div class="ctrl" id="ctrlFlip"><button class="btn pri only" id="flipBtn">Umdrehen</button></div>
+    <div class="ctrl" id="ctrlRate" hidden>
+      <button class="btn no" id="noBtn">Nicht gewusst</button>
+      <button class="btn yes" id="yesBtn">Gewusst</button>
+    </div>
+    <p class="hint">Leertaste: umdrehen · ← nicht gewusst · → gewusst · A: anhören</p>
+  </div>
+
+  <div id="done" class="done" hidden>
+    <h1>Runde beendet</h1>
+    <div class="big" id="doneScore"></div>
+    <p class="sub" id="doneText"></p>
+    <div class="row">
+      <button class="btn pri" id="againWrong">Fehler wiederholen</button>
+      <button class="btn" id="again">Neue Runde</button>
+      <button class="btn" id="toHome">Zur Übersicht</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ALPHABET ============ -->
+<section id="v-alphabet" data-view hidden>
+  <div class="ref">
+    <h1>Alphabet und Aussprache</h1>
+    <p class="sub">33 Buchstaben, von links nach rechts geschrieben. Jede Kachel zeigt Druck- und Schreibschrift (kursiv), den Namen des Buchstabens, den Laut und ein Beispielwort. Ein Klick auf den Lautsprecher spielt Name bzw. Beispiel ab.</p>
+    <div class="alegend"><span class="g0">wie im Deutschen</span><span class="g1">sieht bekannt aus, klingt anders</span><span class="g2">neues Zeichen</span><span class="g3">ohne eigenen Laut</span></div>
+    <div class="alpha" id="alpha"></div>
+
+    <h2 style="margin-top:34px">Harte und weiche Vokalbuchstaben</h2>
+    <p class="sub">Jeder Vokal hat zwei Buchstaben. Die zweite Reihe macht den Konsonanten davor weich – oder wird am Wortanfang und nach Vokal mit j gesprochen.</p>
+    <table class="stack"><thead><tr><th>Laut</th><th>nach hartem Konsonanten</th><th>nach weichem Konsonanten / mit j</th></tr></thead><tbody>
+      <tr><td class="ipa">a</td><td><span class="ex" data-de="Saal">зал</span></td><td><span class="ex" data-de="Apfel">я́блоко</span></td></tr>
+      <tr><td class="ipa">o</td><td><span class="ex" data-de="Haus">дом</span></td><td><span class="ex" data-de="Eis">лёд</span></td></tr>
+      <tr><td class="ipa">u</td><td><span class="ex" data-de="Suppe">суп</span></td><td><span class="ex" data-de="Süden">юг</span></td></tr>
+      <tr><td class="ipa">ɨ / i</td><td><span class="ex" data-de="wir">мы</span></td><td><span class="ex" data-de="Welt">мир</span></td></tr>
+      <tr><td class="ipa">ɛ / e</td><td><span class="ex" data-de="das">э́то</span></td><td><span class="ex" data-de="nein">нет</span></td></tr>
+    </tbody></table>
+
+    <h2 style="margin-top:34px">Sonderzeichen</h2>
+    <table class="stack"><thead><tr><th>Zeichen</th><th>Name</th><th>Funktion</th><th>Beispiel</th></tr></thead><tbody>
+      <tr><td><span class="sign ru">ь</span></td><td>Weichheitszeichen <span class="ru" style="color:var(--mute)">мя́гкий знак</span></td><td>macht den Konsonanten davor weich; vor Vokal zusätzlich j</td><td><span class="ex" data-de="Mutter">мать</span> <span class="ex" data-de="Familie">семья́</span></td></tr>
+      <tr><td><span class="sign ru">ъ</span></td><td>Härtezeichen <span class="ru" style="color:var(--mute)">твёрдый знак</span></td><td>trennt Vorsilbe und Stamm, j wird hörbar; selten</td><td><span class="ex" data-de="erklären">объясня́ть</span></td></tr>
+      <tr><td><span class="sign ru">´</span></td><td>Akzent (Betonungszeichen)</td><td>markiert in Lehrbüchern die betonte Silbe; im normalen Text fehlt er</td><td><span class="ex" data-de="Milch">молоко́</span></td></tr>
+      <tr><td><span class="sign ru">ё</span></td><td>Jo <span class="ru" style="color:var(--mute)">ё</span></td><td>immer betont; die Punkte werden oft weggelassen (ёлка → елка)</td><td><span class="ex" data-de="Kind">ребёнок</span></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<!-- ============ GRUNDLAGEN ============ -->
+<section id="v-grundlagen" data-view hidden>
+  <div class="ref">
+    <h1>Grundlagen der russischen Sprache</h1>
+    <p class="sub">Die grundlegenden Regeln des Russischen – von Schrift und Aussprache über Nomen, Fälle und Verben bis zum Satzbau. Alle russischen Beispiele lassen sich anhören; der Akzent (´) zeigt die betonte Silbe.</p>
+    <div class="tocg">
+      <div><b>Schrift und Laute</b><a href="#g-schrift">Schrift</a><a href="#g-weich">Harte und weiche Konsonanten</a><a href="#g-betonung">Betonung und Vokale</a><a href="#g-stimm">Stimmhaft und stimmlos</a><a href="#g-recht">Rechtschreibregeln</a></div>
+      <div><b>Nomen</b><a href="#g-genus">Genus</a><a href="#g-plural">Mehrzahl</a><a href="#g-faelle">Die sechs Fälle</a><a href="#g-dekl">Deklination</a><a href="#g-belebt">Belebt und unbelebt</a></div>
+      <div><b>Adjektive</b><a href="#g-adj">Adjektive</a><a href="#g-kurz">Kurzformen</a><a href="#g-steig">Steigerung</a></div>
+      <div><b>Pronomen</b><a href="#g-pron">Personalpronomen</a><a href="#g-poss">Besitz</a><a href="#g-demo">Hinweiswörter</a><a href="#g-frage">Fragen</a><a href="#g-rel">Relativsätze</a></div>
+      <div><b>Satz</b><a href="#g-satz">Satzbau</a><a href="#g-haben">haben, es gibt</a><a href="#g-praep">Präpositionen</a><a href="#g-neg">Verneinung</a><a href="#g-modal">können, müssen, dürfen</a><a href="#g-konj">Konjunktionen</a></div>
+      <div><b>Verb</b><a href="#g-verb">Zeiten</a><a href="#g-konjug">Konjugation</a><a href="#g-praet">Vergangenheit</a><a href="#g-zukunft">Zukunft</a><a href="#g-aspekt">Aspekte</a><a href="#g-imp">Befehlsform</a><a href="#g-refl">Verben auf -ся</a><a href="#g-beweg">Verben der Bewegung</a></div>
+      <div><b>Weiteres</b><a href="#g-zahlen">Zahlen und Zählen</a><a href="#g-zeitangaben">Uhrzeit und Datum</a><a href="#g-hoefl">Anrede und Namen</a><a href="#g-laut">Zur Lautschrift</a></div>
+    </div>
+
+    <h2 class="grp">Schrift und Laute</h2>
+    <div class="sec" id="g-schrift"><h2>Schrift</h2>
+      <p>Russisch wird mit dem <b>kyrillischen Alphabet</b> geschrieben – 33 Buchstaben, von links nach rechts, mit Gross- und Kleinbuchstaben. Grossgeschrieben werden nur Satzanfänge, Namen und Orte, nicht aber Nomen, Wochentage, Monate oder Sprachen (<span class="ex" data-de="Montag">понеде́льник</span>).</p>
+      <p>Einige Buchstaben sehen aus wie lateinische und klingen auch so (А, К, М, О, Т). Tückisch sind die «falschen Freunde»: В ist v, Н ist n, Р ist r, С ist s, У ist u, Х ist ch, Е ist je. Die übrigen Zeichen sind neu (siehe Tab «Alphabet»).</p>
+      <p>Die Schreibung ist recht lautnah: Ein Wort, dessen Betonung man kennt, kann man fast immer korrekt aussprechen. Die Betonung selbst wird im normalen Text <b>nicht</b> geschrieben – in Lehrbüchern und Wörterbüchern steht ein Akzent (´) auf dem betonten Vokal, so wie auf den Karten. Auch die zwei Punkte auf dem <b>ё</b> fehlen in Zeitungen und Büchern oft; ё ist aber immer betont.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Ich lerne Russisch.">Я учу́ ру́сский язы́к.</span></li>
+        <li><span class="ex" data-de="Moskau – Hauptstadt Russlands">Москва́</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-weich"><h2>Harte und weiche Konsonanten</h2>
+      <p>Fast jeder russische Konsonant hat zwei Varianten: <b>hart</b> und <b>weich</b> (palatalisiert). Beim weichen Konsonanten hebt sich die Zunge zum Gaumen, als ob ein kurzes j mitklingen würde. Der Unterschied kann Bedeutungen unterscheiden. In der Lautschrift steht ein hochgestelltes ʲ für «weich».</p>
+      <p>Geschrieben wird die Weichheit nicht am Konsonanten selbst, sondern am folgenden Buchstaben:</p>
+      <table class="stack"><thead><tr><th>nach hartem Konsonanten</th><th>nach weichem Konsonanten</th><th>Beispielpaar</th></tr></thead><tbody>
+        <tr><td><b class="ru">а</b></td><td><b class="ru">я</b></td><td><span class="ex" data-de="klein (Kurzform)">мал</span> – <span class="ex" data-de="(er) zerknitterte">мял</span></td></tr>
+        <tr><td><b class="ru">о</b></td><td><b class="ru">ё</b></td><td><span class="ex" data-de="Nase">нос</span> – <span class="ex" data-de="er trug">нёс</span></td></tr>
+        <tr><td><b class="ru">у</b></td><td><b class="ru">ю</b></td><td><span class="ex" data-de="Bogen">лук</span> – <span class="ex" data-de="Luke">люк</span></td></tr>
+        <tr><td><b class="ru">ы</b></td><td><b class="ru">и</b></td><td><span class="ex" data-de="(sie) waren">бы́ли</span> – <span class="ex" data-de="(sie) schlugen">би́ли</span></td></tr>
+        <tr><td><b class="ru">э</b></td><td><b class="ru">е</b></td><td><span class="ex" data-de="Herr (Anrede, Brief)">сэр</span> – <span class="ex" data-de="Schwefel">се́ра</span></td></tr>
+        <tr><td>(nichts)</td><td><b class="ru">ь</b> (Weichheitszeichen)</td><td><span class="ex" data-de="Bruder">брат</span> – <span class="ex" data-de="nehmen">брать</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Immer hart sind <b class="ru">ж, ш, ц</b>, immer weich <b class="ru">ч, щ, й</b> – dort ändern die Vokalbuchstaben nichts. Am Wortanfang und nach Vokalen werden <b class="ru">я, е, ё, ю</b> mit j gesprochen: <span class="ex" data-de="Apfel">я́блоко</span>.</p>
+    </div>
+
+    <div class="sec" id="g-betonung"><h2>Betonung und Vokalreduktion</h2>
+      <p>Die Betonung ist <b>frei</b>: Sie kann auf jeder Silbe liegen und wechselt sogar innerhalb eines Wortes (<span class="ex" data-de="Stadt">го́род</span> – <span class="ex" data-de="Städte">города́</span>). Deshalb lernt man sie mit jedem Wort mit. Die betonte Silbe wird lang und deutlich gesprochen, die übrigen kurz und schwach.</p>
+      <h3>Akanje: unbetontes o klingt wie a</h3>
+      <p>Unbetontes <b class="ru">о</b> wird nicht als o gesprochen, sondern direkt vor der Betonung als kurzes, offenes a (ɐ), weiter weg als dumpfes ə. Unbetontes <b class="ru">а</b> verhält sich gleich.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Milch – mə-ɫɐ-KO">молоко́</span></li>
+        <li><span class="ex" data-de="gut – xə-rɐ-ŠO">хорошо́</span></li>
+        <li><span class="ex" data-de="Wasser – vɐ-DA">вода́</span></li>
+      </ul>
+      <h3>Ikanje: unbetontes e und я klingen wie i</h3>
+      <p>Nach weichen Konsonanten werden unbetontes <b class="ru">е, я</b> (und а nach ч, щ) zu einem kurzen ɪ.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Sprache – jɪ-ZYK">язы́к</span></li>
+        <li><span class="ex" data-de="Schwester – sʲɪ-STRA">сестра́</span></li>
+        <li><span class="ex" data-de="Stunden, Uhr – tɕɪ-SY">часы́</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-stimm"><h2>Stimmhaft und stimmlos</h2>
+      <p>Wie im Deutschen werden stimmhafte Konsonanten am <b>Wortende stimmlos</b> (Auslautverhärtung): б → p, в → f, г → k, д → t, ж → š, з → s.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Brot – xlʲep">хлеб</span></li>
+        <li><span class="ex" data-de="Stadt – GO-rət">го́род</span></li>
+        <li><span class="ex" data-de="Messer – noš">нож</span></li>
+      </ul>
+      <p>Im Wortinneren passt sich ein Konsonant dem <b>folgenden</b> an: vor stimmlosen wird er stimmlos, vor stimmhaften (ausser в) stimmhaft. Das gilt auch über Präpositionen hinweg, die mit dem nächsten Wort zusammen gesprochen werden.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="alles – fsʲo">всё</span></li>
+        <li><span class="ex" data-de="Bahnhof – vɐg-ZAL">вокза́л</span></li>
+        <li><span class="ex" data-de="in der Schule – f‿ŠKO-lʲɪ">в шко́ле</span></li>
+      </ul>
+      <h3>Stumme und besondere Konsonanten</h3>
+      <p>In einigen Gruppen fällt ein Konsonant weg: <span class="ex" data-de="Guten Tag – das erste в ist stumm">здра́вствуйте</span>, <span class="ex" data-de="Sonne – л ist stumm">со́лнце</span>, <span class="ex" data-de="Feiertag – д ist stumm">пра́здник</span>, <span class="ex" data-de="bekannt – т ist stumm">изве́стный</span>. In der Endung <b class="ru">-ого/-его</b> wird г als w gesprochen: <span class="ex" data-de="sein, ihn – jɪ-WO">его́</span>, <span class="ex" data-de="heute">сего́дня</span>. <b class="ru">что</b> klingt wie «schto», <b class="ru">-ться/-тся</b> wie «-zə».</p>
+    </div>
+
+    <div class="sec" id="g-recht"><h2>Rechtschreibregeln</h2>
+      <p>Drei Regeln erklären viele Endungen, die auf den ersten Blick unregelmässig wirken:</p>
+      <ul>
+        <li><b>Nach г, к, х, ж, ш, щ, ч</b> schreibt man nie ы, sondern <b class="ru">и</b>: <span class="ex" data-de="Bücher (nicht книгы)">кни́ги</span>, <span class="ex" data-de="Messer (Mehrzahl)">ножи́</span>.</li>
+        <li><b>Nach ж, ш, щ, ч, ц</b> schreibt man nie я, ю, sondern <b class="ru">а, у</b>: <span class="ex" data-de="ich höre">слы́шу</span>, <span class="ex" data-de="sie hören">слы́шат</span>.</li>
+        <li><b>Nach ж, ш, щ, ч, ц</b> steht in unbetonten Endungen <b class="ru">е</b> statt о: <span class="ex" data-de="guter (Genitiv)">хоро́шего</span>, aber betont <span class="ex" data-de="grossen (Genitiv)">большо́го</span>.</li>
+      </ul>
+    </div>
+
+    <h2 class="grp">Nomen</h2>
+    <div class="sec" id="g-genus"><h2>Genus</h2>
+      <p>Jedes Nomen ist männlich, weiblich oder sächlich. Einen Artikel gibt es nicht – weder bestimmt noch unbestimmt: <span class="ex" data-de="ein Haus / das Haus">дом</span>. Das Geschlecht erkennt man fast immer an der Endung:</p>
+      <table class="stack"><thead><tr><th>Genus</th><th>Endung</th><th>Beispiele</th></tr></thead><tbody>
+        <tr><td><b>männlich</b></td><td>Konsonant, -й, (-ь)</td><td><span class="ex" data-de="Tisch">стол</span> <span class="ex" data-de="Museum">музе́й</span> <span class="ex" data-de="Lehrer">учи́тель</span></td></tr>
+        <tr><td><b>weiblich</b></td><td>-а, -я, (-ь)</td><td><span class="ex" data-de="Mama">ма́ма</span> <span class="ex" data-de="Woche">неде́ля</span> <span class="ex" data-de="Nacht">ночь</span></td></tr>
+        <tr><td><b>sächlich</b></td><td>-о, -е, -ё, -мя</td><td><span class="ex" data-de="Fenster">окно́</span> <span class="ex" data-de="Meer">мо́ре</span> <span class="ex" data-de="Zeit">вре́мя</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Bei <b>-ь</b> muss man das Genus mitlernen (die Karten zeigen es an). Männliche Personen auf -а/-я bleiben männlich: <span class="ex" data-de="Papa">па́па</span>, <span class="ex" data-de="Mann">мужчи́на</span>, <span class="ex" data-de="Onkel">дя́дя</span>. Fremdwörter auf -о, -е, -и, -у werden nicht gebeugt und sind meist sächlich: <span class="ex" data-de="U-Bahn">метро́</span>, <span class="ex" data-de="Café">кафе́</span> – aber <span class="ex" data-de="Kaffee (männlich)">ко́фе</span>.</p>
+    </div>
+
+    <div class="sec" id="g-plural"><h2>Mehrzahl</h2>
+      <p>Im Nominativ gibt es nur wenige Endungen:</p>
+      <table class="stack"><thead><tr><th>Einzahl</th><th>Mehrzahl</th><th>Beispiele</th></tr></thead><tbody>
+        <tr><td>männlich: Konsonant</td><td>-ы (nach г, к, х, ж, ш, щ, ч: -и)</td><td><span class="pr" data-de="Tisch">стол|столы́</span><span class="pr" data-de="Buch">кни́га|кни́ги</span></td></tr>
+        <tr><td>-й, -ь</td><td>-и</td><td><span class="pr" data-de="Museum">музе́й|музе́и</span><span class="pr" data-de="Tür">дверь|две́ри</span></td></tr>
+        <tr><td>weiblich: -а</td><td>-ы / -и</td><td><span class="pr" data-de="Zimmer">ко́мната|ко́мнаты</span></td></tr>
+        <tr><td>-я</td><td>-и</td><td><span class="pr" data-de="Woche">неде́ля|неде́ли</span></td></tr>
+        <tr><td>sächlich: -о</td><td>-а</td><td><span class="pr" data-de="Wort">сло́во|слова́</span><span class="pr" data-de="Fenster">окно́|о́кна</span></td></tr>
+        <tr><td>-е</td><td>-я</td><td><span class="pr" data-de="Meer">мо́ре|моря́</span></td></tr>
+      </tbody></table>
+      <h3>Besonderheiten</h3>
+      <ul>
+        <li>Die <b>Betonung wechselt</b> oft: <span class="pr" data-de="Fenster">окно́|о́кна</span><span class="pr" data-de="Hand">рука́|ру́ки</span></li>
+        <li>Einige männliche Wörter haben betontes <b>-а́</b>: <span class="pr" data-de="Haus">дом|дома́</span><span class="pr" data-de="Stadt">го́род|города́</span><span class="pr" data-de="Lehrer">учи́тель|учителя́</span></li>
+        <li>Ein <b>flüchtiges o/e</b> fällt weg: <span class="pr" data-de="Vater">оте́ц|отцы́</span><span class="pr" data-de="Geschenk">пода́рок|пода́рки</span></li>
+        <li>Endung <b>-ья</b>: <span class="pr" data-de="Bruder">брат|бра́тья</span><span class="pr" data-de="Stuhl">стул|сту́лья</span><span class="pr" data-de="Freund">друг|друзья́</span></li>
+        <li><b>Unregelmässig</b>: <span class="pr" data-de="Mensch – Menschen">челове́к|лю́ди</span><span class="pr" data-de="Kind – Kinder">ребёнок|де́ти</span><span class="pr" data-de="Auge">глаз|глаза́</span><span class="pr" data-de="Ohr">у́хо|у́ши</span></li>
+        <li><b>Nur Mehrzahl</b>: <span class="ex" data-de="Geld">де́ньги</span>, <span class="ex" data-de="Uhr">часы́</span>, <span class="ex" data-de="Hose">брю́ки</span>, <span class="ex" data-de="Brille">очки́</span>.</li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-faelle"><h2>Die sechs Fälle</h2>
+      <p>Nomen, Adjektive und Pronomen werden in sechs Fällen gebeugt. Die Endung zeigt die Rolle im Satz – darum ist die Wortstellung freier als im Deutschen.</p>
+      <table class="stack"><thead><tr><th>Fall</th><th>Frage</th><th>Gebrauch</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td><b>Nominativ</b></td><td class="ru">кто? что?</td><td>Subjekt, Grundform im Wörterbuch</td><td><span class="ex" data-de="Mama liest.">Ма́ма чита́ет.</span></td></tr>
+        <tr><td><b>Genitiv</b></td><td class="ru">кого́? чего́?</td><td>Besitz, «von», Menge, nach нет, nach Zahlen ab 2, nach у, из, от, без, для, до, по́сле, о́коло</td><td><span class="ex" data-de="das Buch der Mama">кни́га ма́мы</span></td></tr>
+        <tr><td><b>Dativ</b></td><td class="ru">кому́? чему́?</td><td>indirektes Objekt («wem»), Alter und Befinden (мне хо́лодно), nach к, по</td><td><span class="ex" data-de="Ich gebe Mama ein Buch.">Я даю́ ма́ме кни́гу.</span></td></tr>
+        <tr><td><b>Akkusativ</b></td><td class="ru">кого́? что?</td><td>direktes Objekt, Richtung nach в und на («wohin»), Zeitdauer</td><td><span class="ex" data-de="Ich liebe Mama.">Я люблю́ ма́му.</span></td></tr>
+        <tr><td><b>Instrumental</b></td><td class="ru">кем? чем?</td><td>Mittel («womit»), «zusammen mit» (с), Beruf nach быть/рабо́тать, nach за, под, над, пе́ред, ме́жду</td><td><span class="ex" data-de="Ich gehe mit Mama.">Я иду́ с ма́мой.</span></td></tr>
+        <tr><td><b>Präpositiv</b></td><td class="ru">о ком? о чём?</td><td>nur nach Präpositionen: в, на («wo»), о («über»)</td><td><span class="ex" data-de="Ich denke an Mama.">Я ду́маю о ма́ме.</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sec" id="g-dekl"><h2>Deklination der Nomen</h2>
+      <p>Die Endungen hängen von Genus und Wortende ab. Die drei häufigsten Muster in der Einzahl:</p>
+      <table class="stack"><thead><tr><th>Fall</th><th>männlich (стол)</th><th>sächlich (окно́)</th><th>weiblich (ма́ма)</th><th>weiblich auf -ь (ночь)</th></tr></thead><tbody>
+        <tr><td><b>Nom.</b></td><td><span class="ex">стол</span></td><td><span class="ex">окно́</span></td><td><span class="ex">ма́ма</span></td><td><span class="ex">ночь</span></td></tr>
+        <tr><td><b>Gen.</b></td><td><span class="ex">стола́</span></td><td><span class="ex">окна́</span></td><td><span class="ex">ма́мы</span></td><td><span class="ex">но́чи</span></td></tr>
+        <tr><td><b>Dat.</b></td><td><span class="ex">столу́</span></td><td><span class="ex">окну́</span></td><td><span class="ex">ма́ме</span></td><td><span class="ex">но́чи</span></td></tr>
+        <tr><td><b>Akk.</b></td><td><span class="ex">стол</span></td><td><span class="ex">окно́</span></td><td><span class="ex">ма́му</span></td><td><span class="ex">ночь</span></td></tr>
+        <tr><td><b>Instr.</b></td><td><span class="ex">столо́м</span></td><td><span class="ex">окно́м</span></td><td><span class="ex">ма́мой</span></td><td><span class="ex">но́чью</span></td></tr>
+        <tr><td><b>Präp.</b></td><td><span class="ex">о столе́</span></td><td><span class="ex">об окне́</span></td><td><span class="ex">о ма́ме</span></td><td><span class="ex">о но́чи</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Weiche Varianten (auf -й, -ь, -я, -е) haben dieselben Endungen in «weicher» Schreibung: <span class="ex" data-de="über das Museum">о музе́е</span>, <span class="ex" data-de="mit der Woche">с неде́лей</span>.</p>
+      <h3>Mehrzahl</h3>
+      <table class="stack"><thead><tr><th>Fall</th><th>Endung</th><th>Beispiel (столы́)</th><th>Beispiel (ма́мы)</th></tr></thead><tbody>
+        <tr><td><b>Nom.</b></td><td>-ы / -и / -а</td><td><span class="ex">столы́</span></td><td><span class="ex">ма́мы</span></td></tr>
+        <tr><td><b>Gen.</b></td><td>-ов / -ей / ohne Endung</td><td><span class="ex">столо́в</span></td><td><span class="ex">мам</span></td></tr>
+        <tr><td><b>Dat.</b></td><td>-ам / -ям</td><td><span class="ex">стола́м</span></td><td><span class="ex">ма́мам</span></td></tr>
+        <tr><td><b>Akk.</b></td><td>wie Nom. (Dinge) oder Gen. (Lebewesen)</td><td><span class="ex">столы́</span></td><td><span class="ex">мам</span></td></tr>
+        <tr><td><b>Instr.</b></td><td>-ами / -ями</td><td><span class="ex">стола́ми</span></td><td><span class="ex">ма́мами</span></td></tr>
+        <tr><td><b>Präp.</b></td><td>-ах / -ях</td><td><span class="ex">о стола́х</span></td><td><span class="ex">о ма́мах</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Der Genitiv Mehrzahl ist die schwierigste Form: männlich meist <b>-ов/-ев</b>, auf -ь/-ж/-ш/-ч/-щ <b>-ей</b>, weiblich und sächlich oft <b>ohne Endung</b> (manchmal mit eingeschobenem Vokal: <span class="ex" data-de="Mädchen (Gen. Pl.)">де́вочек</span>).</p>
+    </div>
+
+    <div class="sec" id="g-belebt"><h2>Belebt und unbelebt</h2>
+      <p>Bei männlichen Nomen in der Einzahl und bei allen Nomen in der Mehrzahl unterscheidet der Akkusativ, ob es um ein <b>Lebewesen</b> geht: Dann sieht er aus wie der Genitiv, sonst wie der Nominativ.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Ich sehe den Tisch. (unbelebt: = Nom.)">Я ви́жу стол.</span></li>
+        <li><span class="ex" data-de="Ich sehe den Bruder. (belebt: = Gen.)">Я ви́жу бра́та.</span></li>
+        <li><span class="ex" data-de="Ich sehe die Kinder. (belebt: = Gen.)">Я ви́жу дете́й.</span></li>
+      </ul>
+    </div>
+    <h2 class="grp">Adjektive</h2>
+    <div class="sec" id="g-adj"><h2>Adjektive</h2>
+      <p>Adjektive stehen meist vor dem Nomen und richten sich in Genus, Zahl und Fall nach ihm. Im Wörterbuch steht die männliche Form auf <b>-ый, -ий</b> oder betont <b>-о́й</b>.</p>
+      <table class="stack"><thead><tr><th>Fall</th><th>männlich</th><th>sächlich</th><th>weiblich</th><th>Mehrzahl</th></tr></thead><tbody>
+        <tr><td><b>Nom.</b></td><td><span class="ex">но́вый</span></td><td><span class="ex">но́вое</span></td><td><span class="ex">но́вая</span></td><td><span class="ex">но́вые</span></td></tr>
+        <tr><td><b>Gen.</b></td><td colspan="2"><span class="ex">но́вого</span></td><td><span class="ex">но́вой</span></td><td><span class="ex">но́вых</span></td></tr>
+        <tr><td><b>Dat.</b></td><td colspan="2"><span class="ex">но́вому</span></td><td><span class="ex">но́вой</span></td><td><span class="ex">но́вым</span></td></tr>
+        <tr><td><b>Akk.</b></td><td>wie Nom. / Gen.</td><td><span class="ex">но́вое</span></td><td><span class="ex">но́вую</span></td><td>wie Nom. / Gen.</td></tr>
+        <tr><td><b>Instr.</b></td><td colspan="2"><span class="ex">но́вым</span></td><td><span class="ex">но́вой</span></td><td><span class="ex">но́выми</span></td></tr>
+        <tr><td><b>Präp.</b></td><td colspan="2"><span class="ex">о но́вом</span></td><td><span class="ex">о но́вой</span></td><td><span class="ex">о но́вых</span></td></tr>
+      </tbody></table>
+      <ul class="exl">
+        <li><span class="ex" data-de="ein neues Haus">но́вый дом</span></li>
+        <li><span class="ex" data-de="eine schöne Stadt">краси́вый го́род</span></li>
+        <li><span class="ex" data-de="in einer grossen Wohnung">в большо́й кварти́ре</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-kurz"><h2>Kurzformen</h2>
+      <p>Viele Adjektive haben eine Kurzform ohne Fallendungen. Sie steht nur als <b>Prädikat</b> («ist …») und klingt oft etwas zeitlicher oder bestimmter. Einige Wörter kommen fast nur kurz vor: <span class="ex" data-de="froh">рад</span>, <span class="ex" data-de="bereit">гото́в</span>, <span class="ex" data-de="einverstanden">согла́сен</span>, <span class="ex" data-de="muss, ist verpflichtet">до́лжен</span>.</p>
+      <table class="stack"><thead><tr><th>männlich</th><th>weiblich</th><th>sächlich</th><th>Mehrzahl</th></tr></thead><tbody>
+        <tr><td><span class="ex" data-de="ich bin froh (Mann)">рад</span></td><td><span class="ex" data-de="ich bin froh (Frau)">ра́да</span></td><td><span class="ex">ра́до</span></td><td><span class="ex">ра́ды</span></td></tr>
+        <tr><td><span class="ex" data-de="beschäftigt">за́нят</span></td><td><span class="ex">занята́</span></td><td><span class="ex">за́нято</span></td><td><span class="ex">за́няты</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Die sächliche Kurzform dient auch als Adverb und in Sätzen ohne Subjekt: <span class="ex" data-de="Es ist kalt.">Хо́лодно.</span>, <span class="ex" data-de="Er spricht gut.">Он хорошо́ говори́т.</span></p>
+    </div>
+
+    <div class="sec" id="g-steig"><h2>Steigerung</h2>
+      <p>Der <b>Komparativ</b> wird meist mit <b>-ее</b> gebildet und nicht gebeugt; man vergleicht mit <b class="ru">чем</b> oder mit dem Genitiv. Daneben gibt es die Umschreibung mit <span class="ex" data-de="mehr">бо́лее</span>.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="schneller">быстре́е</span></li>
+        <li><span class="ex" data-de="Moskau ist grösser als Zürich.">Москва́ бо́льше, чем Цю́рих.</span></li>
+        <li><span class="ex" data-de="interessanter (Umschreibung)">бо́лее интере́сный</span></li>
+      </ul>
+      <p>Häufige unregelmässige Formen: <span class="ex" data-de="besser">лу́чше</span>, <span class="ex" data-de="schlechter">ху́же</span>, <span class="ex" data-de="grösser, mehr">бо́льше</span>, <span class="ex" data-de="kleiner, weniger">ме́ньше</span>, <span class="ex" data-de="teurer">доро́же</span>, <span class="ex" data-de="billiger">деше́вле</span>. Den <b>Superlativ</b> bildet man mit <span class="ex" data-de="der … -ste">са́мый</span>: <span class="ex" data-de="die schönste Stadt">са́мый краси́вый го́род</span>.</p>
+    </div>
+
+    <h2 class="grp">Pronomen</h2>
+    <div class="sec" id="g-pron"><h2>Personalpronomen</h2>
+      <p>Auch die Pronomen werden gebeugt. Nach Präpositionen bekommen die Formen der 3. Person ein <b>н-</b>: <span class="ex" data-de="bei ihm">у него́</span>, <span class="ex" data-de="mit ihr">с ней</span>.</p>
+      <table class="stack"><thead><tr><th>Nom.</th><th>Gen./Akk.</th><th>Dat.</th><th>Instr.</th><th>Präp.</th></tr></thead><tbody>
+        <tr><td><span class="ex" data-de="ich">я</span></td><td><span class="ex">меня́</span></td><td><span class="ex">мне</span></td><td><span class="ex">мной</span></td><td><span class="ex">обо мне́</span></td></tr>
+        <tr><td><span class="ex" data-de="du">ты</span></td><td><span class="ex">тебя́</span></td><td><span class="ex">тебе́</span></td><td><span class="ex">тобо́й</span></td><td><span class="ex">о тебе́</span></td></tr>
+        <tr><td><span class="ex" data-de="er, es">он, оно́</span></td><td><span class="ex">его́</span></td><td><span class="ex">ему́</span></td><td><span class="ex">им</span></td><td><span class="ex">о нём</span></td></tr>
+        <tr><td><span class="ex" data-de="sie (Sg.)">она́</span></td><td><span class="ex">её</span></td><td><span class="ex">ей</span></td><td><span class="ex">ей</span></td><td><span class="ex">о ней</span></td></tr>
+        <tr><td><span class="ex" data-de="wir">мы</span></td><td><span class="ex">нас</span></td><td><span class="ex">нам</span></td><td><span class="ex">на́ми</span></td><td><span class="ex">о нас</span></td></tr>
+        <tr><td><span class="ex" data-de="ihr; Sie">вы</span></td><td><span class="ex">вас</span></td><td><span class="ex">вам</span></td><td><span class="ex">ва́ми</span></td><td><span class="ex">о вас</span></td></tr>
+        <tr><td><span class="ex" data-de="sie (Pl.)">они́</span></td><td><span class="ex">их</span></td><td><span class="ex">им</span></td><td><span class="ex">и́ми</span></td><td><span class="ex">о них</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Dinge werden mit dem Pronomen ihres Genus bezeichnet: <span class="ex" data-de="Wo ist der Tisch? – Er ist hier.">Где стол? – Он здесь.</span></p>
+    </div>
+
+    <div class="sec" id="g-poss"><h2>Besitz: мой, твой, свой</h2>
+      <p><span class="ex" data-de="mein">мой</span>, <span class="ex" data-de="dein">твой</span>, <span class="ex" data-de="unser">наш</span>, <span class="ex" data-de="euer, Ihr">ваш</span> werden wie Adjektive gebeugt (<span class="ex" data-de="meine Mama">моя́ ма́ма</span>, <span class="ex" data-de="mein Fenster">моё окно́</span>, <span class="ex" data-de="meine Freunde">мои́ друзья́</span>). Die Formen der 3. Person <span class="ex" data-de="sein">его́</span>, <span class="ex" data-de="ihr">её</span>, <span class="ex" data-de="ihr (Pl.)">их</span> bleiben unverändert.</p>
+      <p>Gehört etwas dem <b>Subjekt</b> des Satzes, nimmt man <span class="ex" data-de="sein eigener">свой</span>:</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Er liest sein (eigenes) Buch.">Он чита́ет свою́ кни́гу.</span></li>
+        <li><span class="ex" data-de="Er liest sein Buch (das eines anderen).">Он чита́ет его́ кни́гу.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-demo"><h2>Hinweiswörter</h2>
+      <p><span class="ex" data-de="dieser">э́тот</span> (weiblich <span class="ex">э́та</span>, sächlich <span class="ex">э́то</span>, Mehrzahl <span class="ex">э́ти</span>) und <span class="ex" data-de="jener">тот</span> (<span class="ex">та</span>, <span class="ex">то</span>, <span class="ex">те</span>) werden wie Adjektive gebeugt. Unveränderliches <b class="ru">э́то</b> bedeutet «das ist / das sind»:</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Das ist mein Bruder.">Э́то мой брат.</span></li>
+        <li><span class="ex" data-de="Dieses Haus ist neu.">Э́тот дом но́вый.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-frage"><h2>Fragen</h2>
+      <p>Ja-Nein-Fragen haben dieselbe Wortstellung wie Aussagen; nur die <b>Satzmelodie</b> steigt auf dem erfragten Wort steil an und fällt danach ab.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Du sprichst Russisch.">Ты говори́шь по-ру́сски.</span></li>
+        <li><span class="ex" data-de="Sprichst du Russisch?">Ты говори́шь по-ру́сски?</span></li>
+      </ul>
+      <p>Fragewörter stehen am Satzanfang: <span class="ex" data-de="wer">кто</span>, <span class="ex" data-de="was">что</span>, <span class="ex" data-de="wo">где</span>, <span class="ex" data-de="wohin">куда́</span>, <span class="ex" data-de="woher">отку́да</span>, <span class="ex" data-de="wann">когда́</span>, <span class="ex" data-de="warum">почему́</span>, <span class="ex" data-de="wie">как</span>, <span class="ex" data-de="wie viel">ско́лько</span>, <span class="ex" data-de="welcher">како́й</span>. Die Partikel <b class="ru">ли</b> bildet indirekte Fragen («ob»): <span class="ex" data-de="Ich weiss nicht, ob er kommt.">Я не зна́ю, придёт ли он.</span></p>
+    </div>
+
+    <div class="sec" id="g-rel"><h2>Relativsätze</h2>
+      <p>Das Relativpronomen <span class="ex" data-de="welcher, der">кото́рый</span> richtet sich in Genus und Zahl nach dem Bezugswort, im Fall nach seiner Rolle im Nebensatz. Relativsätze stehen immer zwischen Kommas.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="der Mann, der hier wohnt">мужчи́на, кото́рый живёт здесь</span></li>
+        <li><span class="ex" data-de="die Frau, die ich kenne">же́нщина, кото́рую я зна́ю</span></li>
+      </ul>
+    </div>
+
+    <h2 class="grp">Satz</h2>
+    <div class="sec" id="g-satz"><h2>Satzbau</h2>
+      <p>Die Grundstellung ist Subjekt – Verb – Objekt, aber dank der Fälle ist die Wortstellung frei: Was neu oder wichtig ist, steht eher am Ende. Im Präsens gibt es <b>kein «sein»</b>: Man stellt Subjekt und Prädikat einfach nebeneinander, in der Schrift oft mit Gedankenstrich.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Ich bin Student.">Я студе́нт.</span></li>
+        <li><span class="ex" data-de="Moskau ist die Hauptstadt Russlands.">Москва́ – столи́ца Росси́и.</span></li>
+        <li><span class="ex" data-de="Das Haus ist gross.">Дом большо́й.</span></li>
+      </ul>
+      <p>In Vergangenheit und Zukunft erscheint <span class="ex" data-de="sein">быть</span> wieder, der Beruf dann oft im Instrumental: <span class="ex" data-de="Er war Lehrer.">Он был учи́телем.</span></p>
+    </div>
+
+    <div class="sec" id="g-haben"><h2>«haben» und «es gibt»</h2>
+      <p>Für «haben» sagt man wörtlich «bei mir (ist)»: <b class="ru">у</b> + Genitiv + <b class="ru">есть</b> + Nominativ. Das Verneinte heisst <b class="ru">нет</b> + Genitiv.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Ich habe ein Auto.">У меня́ есть маши́на.</span></li>
+        <li><span class="ex" data-de="Ich habe kein Auto.">У меня́ нет маши́ны.</span></li>
+        <li><span class="ex" data-de="Hast du Zeit?">У тебя́ есть вре́мя?</span></li>
+      </ul>
+      <p><b class="ru">есть</b> bedeutet auch «es gibt»: <span class="ex" data-de="Gibt es hier ein Café?">Здесь есть кафе́?</span></p>
+    </div>
+
+    <div class="sec" id="g-praep"><h2>Präpositionen und Fälle</h2>
+      <p>Jede Präposition verlangt einen bestimmten Fall; einige haben je nach Fall verschiedene Bedeutungen.</p>
+      <table class="stack"><thead><tr><th>Fall</th><th>Präpositionen</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td><b>Genitiv</b></td><td class="ru">у, из, от, до, без, для, по́сле, о́коло, с (von herab)</td><td><span class="ex" data-de="aus Moskau">из Москвы́</span></td></tr>
+        <tr><td><b>Dativ</b></td><td class="ru">к, по</td><td><span class="ex" data-de="zum Arzt">к врачу́</span></td></tr>
+        <tr><td><b>Akkusativ</b></td><td class="ru">в, на (wohin), че́рез, про</td><td><span class="ex" data-de="in die Schule (wohin)">в шко́лу</span></td></tr>
+        <tr><td><b>Instrumental</b></td><td class="ru">с (mit), за, под, над, пе́ред, ме́жду</td><td><span class="ex" data-de="mit dem Freund">с дру́гом</span></td></tr>
+        <tr><td><b>Präpositiv</b></td><td class="ru">в, на (wo), о</td><td><span class="ex" data-de="in der Schule (wo)">в шко́ле</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px"><b class="ru">в</b> und <b class="ru">на</b> heissen beide «in/auf». <b class="ru">на</b> steht bei Flächen, offenen Orten und Ereignissen sowie bei einigen festen Wörtern: <span class="ex" data-de="am Bahnhof">на вокза́ле</span>, <span class="ex" data-de="bei der Arbeit">на рабо́те</span>, <span class="ex" data-de="im Konzert">на конце́рте</span>, <span class="ex" data-de="auf der Post">на по́чте</span>.</p>
+    </div>
+
+    <div class="sec" id="g-neg"><h2>Verneinung</h2>
+      <p><b class="ru">не</b> steht direkt vor dem verneinten Wort, meist vor dem Verb. <b class="ru">нет</b> heisst «nein» und «es gibt nicht» (mit Genitiv).</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Ich weiss es nicht.">Я не зна́ю.</span></li>
+        <li><span class="ex" data-de="Nein, danke.">Нет, спаси́бо.</span></li>
+      </ul>
+      <p>Anders als im Deutschen gilt <b>doppelte Verneinung</b>: Wörter mit <b class="ru">ни-</b> verlangen zusätzlich <b class="ru">не</b> beim Verb.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Ich weiss nichts.">Я ничего́ не зна́ю.</span></li>
+        <li><span class="ex" data-de="Niemand ist gekommen.">Никто́ не пришёл.</span></li>
+        <li><span class="ex" data-de="Ich war nie in Moskau.">Я никогда́ не́ был в Москве́.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-modal"><h2>können, müssen, dürfen</h2>
+      <p>Neben den Verben <span class="ex" data-de="können">мочь</span> und <span class="ex" data-de="wollen">хоте́ть</span> verwendet man unpersönliche Wörter mit Dativ und Infinitiv:</p>
+      <table class="stack"><thead><tr><th>Wort</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td><span class="ex">мо́жно</span></td><td>man darf, es ist möglich</td><td><span class="ex" data-de="Darf ich hereinkommen?">Мо́жно войти́?</span></td></tr>
+        <tr><td><span class="ex">нельзя́</span></td><td>man darf nicht, es geht nicht</td><td><span class="ex" data-de="Hier darf man nicht rauchen.">Здесь нельзя́ кури́ть.</span></td></tr>
+        <tr><td><span class="ex">на́до / ну́жно</span></td><td>man muss, es ist nötig</td><td><span class="ex" data-de="Ich muss arbeiten.">Мне на́до рабо́тать.</span></td></tr>
+        <tr><td><span class="ex">до́лжен</span></td><td>soll, muss (mit Subjekt im Nom.)</td><td><span class="ex" data-de="Er muss gehen.">Он до́лжен идти́.</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Auch «gefallen» wird mit Dativ gebildet: <span class="ex" data-de="Mir gefällt Moskau.">Мне нра́вится Москва́.</span></p>
+    </div>
+
+    <div class="sec" id="g-konj"><h2>Konjunktionen</h2>
+      <p>Die wichtigsten Bindewörter: <span class="ex" data-de="und">и</span>, <span class="ex" data-de="und, aber (Gegensatz)">а</span>, <span class="ex" data-de="aber">но</span>, <span class="ex" data-de="oder">и́ли</span>, <span class="ex" data-de="dass">что</span>, <span class="ex" data-de="damit">что́бы</span>, <span class="ex" data-de="weil">потому́ что</span>, <span class="ex" data-de="wenn, falls">е́сли</span>, <span class="ex" data-de="als, wenn">когда́</span>. Nebensätze werden immer mit Komma abgetrennt; die Wortstellung ändert sich darin nicht.</p>
+      <p><b class="ru">а</b> stellt gegenüber, ohne zu widersprechen: <span class="ex" data-de="Ich bin Schweizer, und er ist Russe.">Я швейца́рец, а он ру́сский.</span> Den Konjunktiv bildet man mit <b class="ru">бы</b> + Vergangenheit: <span class="ex" data-de="Ich würde gern mitkommen. (Mann)">Я бы пошёл.</span></p>
+    </div>
+    <h2 class="grp">Verb</h2>
+    <div class="sec" id="g-verb"><h2>Zeiten im Überblick</h2>
+      <p>Russisch hat nur drei Zeiten – <b>Präsens, Vergangenheit, Zukunft</b>. Dafür gibt es zu fast jedem Verb zwei Formen, die <b>Aspekte</b>: unvollendet (Vorgang, Wiederholung) und vollendet (abgeschlossene Handlung, Ergebnis). Die Karten der Kategorie «Verben – Grundform» zeigen beide Formen als Paar.</p>
+      <table class="stack"><thead><tr><th></th><th>unvollendet (чита́ть)</th><th>vollendet (прочита́ть)</th></tr></thead><tbody>
+        <tr><td><b>Vergangenheit</b></td><td><span class="ex" data-de="ich las, habe gelesen (Mann)">я чита́л</span></td><td><span class="ex" data-de="ich habe (fertig) gelesen (Mann)">я прочита́л</span></td></tr>
+        <tr><td><b>Präsens</b></td><td><span class="ex" data-de="ich lese">я чита́ю</span></td><td>– (gibt es nicht)</td></tr>
+        <tr><td><b>Zukunft</b></td><td><span class="ex" data-de="ich werde lesen">я бу́ду чита́ть</span></td><td><span class="ex" data-de="ich werde (fertig) lesen">я прочита́ю</span></td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="sec" id="g-konjug"><h2>Konjugation im Präsens</h2>
+      <p>Es gibt zwei Muster. Die <b>e-Konjugation</b> (meist Verben auf -ать, -ять) hat die Endungen mit е/ё, die <b>i-Konjugation</b> (meist auf -ить) die mit и. Man lernt am besten die ich-, du- und sie-Form (Mehrzahl) – daraus ergeben sich die übrigen.</p>
+      <table class="stack"><thead><tr><th>Person</th><th>e-Konjugation (чита́ть)</th><th>i-Konjugation (говори́ть)</th><th>mit ё (жить)</th></tr></thead><tbody>
+        <tr><td><b>ich</b></td><td><span class="ex">я чита́ю</span></td><td><span class="ex">я говорю́</span></td><td><span class="ex">я живу́</span></td></tr>
+        <tr><td><b>du</b></td><td><span class="ex">ты чита́ешь</span></td><td><span class="ex">ты говори́шь</span></td><td><span class="ex">ты живёшь</span></td></tr>
+        <tr><td><b>er, sie, es</b></td><td><span class="ex">он чита́ет</span></td><td><span class="ex">он говори́т</span></td><td><span class="ex">он живёт</span></td></tr>
+        <tr><td><b>wir</b></td><td><span class="ex">мы чита́ем</span></td><td><span class="ex">мы говори́м</span></td><td><span class="ex">мы живём</span></td></tr>
+        <tr><td><b>ihr, Sie</b></td><td><span class="ex">вы чита́ете</span></td><td><span class="ex">вы говори́те</span></td><td><span class="ex">вы живёте</span></td></tr>
+        <tr><td><b>sie (Pl.)</b></td><td><span class="ex">они́ чита́ют</span></td><td><span class="ex">они́ говоря́т</span></td><td><span class="ex">они́ живу́т</span></td></tr>
+      </tbody></table>
+      <h3>Stammwechsel und Betonung</h3>
+      <ul>
+        <li>Bei vielen i-Verben ändert sich nur in der ich-Form der Konsonant: д → ж, с → ш, т → ч, з → ж, ст → щ, nach б/п/в/м/ф wird ein л eingeschoben: <span class="ex" data-de="ich sehe">ви́жу</span>, <span class="ex" data-de="ich bitte">прошу́</span>, <span class="ex" data-de="ich bezahle">плачу́</span>, <span class="ex" data-de="ich liebe">люблю́</span>.</li>
+        <li>Bei e-Verben kann der Wechsel in allen Formen gelten: <span class="ex" data-de="schreiben – ich schreibe – du schreibst">писа́ть – пишу́ – пи́шешь</span>.</li>
+        <li>Die Betonung springt oft: ich-Form auf der Endung, ab der du-Form auf dem Stamm (<span class="ex" data-de="ich lerne – du lernst">учу́ – у́чишь</span>).</li>
+        <li>Verben auf <b>-авать</b> verlieren das -ва-: <span class="ex" data-de="geben – ich gebe">дава́ть – даю́</span>; Verben auf <b>-овать</b> haben -у-: <span class="ex" data-de="reisen – ich reise">путеше́ствовать – путеше́ствую</span>.</li>
+        <li>Ganz unregelmässig sind u. a. <span class="ex" data-de="essen: ich esse, du isst, er isst, wir essen, ihr esst, sie essen">есть: ем, ешь, ест, еди́м, еди́те, едя́т</span>, <span class="ex" data-de="wollen: ich will, du willst, er will, wir wollen, ihr wollt, sie wollen">хоте́ть: хочу́, хо́чешь, хо́чет, хоти́м, хоти́те, хотя́т</span>, <span class="ex" data-de="geben (vollendet): ich gebe, du gibst …">дать: дам, дашь, даст, дади́м, дади́те, даду́т</span>.</li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-praet"><h2>Vergangenheit</h2>
+      <p>Die Vergangenheit ist einfach: Man ersetzt <b>-ть</b> durch <b>-л</b>. Sie richtet sich nicht nach der Person, sondern nach <b>Genus und Zahl</b> des Subjekts: männlich -л, weiblich -ла, sächlich -ло, Mehrzahl -ли. Eine Frau sagt also <span class="ex" data-de="ich las (Frau)">я чита́ла</span>, ein Mann <span class="ex" data-de="ich las (Mann)">я чита́л</span>.</p>
+      <table class="stack"><thead><tr><th>Subjekt</th><th>чита́ть</th><th>быть</th></tr></thead><tbody>
+        <tr><td>я, ты, он (Mann)</td><td><span class="ex">чита́л</span></td><td><span class="ex">был</span></td></tr>
+        <tr><td>я, ты, она́ (Frau)</td><td><span class="ex">чита́ла</span></td><td><span class="ex">была́</span></td></tr>
+        <tr><td>оно́</td><td><span class="ex">чита́ло</span></td><td><span class="ex">бы́ло</span></td></tr>
+        <tr><td>мы, вы, они́</td><td><span class="ex">чита́ли</span></td><td><span class="ex">бы́ли</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Ausnahmen: <span class="ex" data-de="gehen: ging (m., f., Pl.)">идти́: шёл, шла, шли</span>, <span class="ex" data-de="können: konnte (m., f.)">мочь: мог, могла́</span>, <span class="ex" data-de="essen: ass (m., f.)">есть: ел, е́ла</span>. Die Karten «Verben – Vergangenheit» üben die vier Formen mit он, она́, оно́, они́.</p>
+    </div>
+
+    <div class="sec" id="g-zukunft"><h2>Zukunft</h2>
+      <p>Die <b>unvollendete</b> Zukunft bildet man mit <span class="ex" data-de="sein (Zukunft)">быть</span> + Infinitiv: <span class="ex" data-de="ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden">бу́ду, бу́дешь, бу́дет, бу́дем, бу́дете, бу́дут</span>.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Morgen werde ich arbeiten.">За́втра я бу́ду рабо́тать.</span></li>
+      </ul>
+      <p>Die <b>vollendete</b> Zukunft hat die Endungen des Präsens – das vollendete Verb hat eben kein Präsens, seine «Gegenwartsform» bedeutet Zukunft.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="Ich werde das Buch morgen (fertig) lesen.">Я прочита́ю кни́гу за́втра.</span></li>
+        <li><span class="ex" data-de="Ich rufe dich an. (werde anrufen)">Я тебе́ позвоню́.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-aspekt"><h2>Aspekte</h2>
+      <p>Der Aspekt ist die wichtigste Besonderheit des russischen Verbs. Er sagt nicht, <i>wann</i> etwas geschieht, sondern <i>wie</i> man es betrachtet:</p>
+      <table class="stack"><thead><tr><th>unvollendet</th><th>vollendet</th></tr></thead><tbody>
+        <tr><td>Vorgang, Dauer: <span class="ex" data-de="Ich habe den ganzen Abend gelesen.">Я весь ве́чер чита́л.</span></td><td>Ergebnis, Abschluss: <span class="ex" data-de="Ich habe das Buch zu Ende gelesen.">Я прочита́л кни́гу.</span></td></tr>
+        <tr><td>Wiederholung, Gewohnheit: <span class="ex" data-de="Ich stehe jeden Tag um sieben auf.">Я ка́ждый день встаю́ в семь.</span></td><td>einmaliges Ereignis: <span class="ex" data-de="Heute bin ich um sechs aufgestanden.">Сего́дня я встал в шесть.</span></td></tr>
+        <tr><td>Frage nach der Tätigkeit überhaupt: <span class="ex" data-de="Hast du diesen Film gesehen?">Ты смотре́л э́тот фильм?</span></td><td>Handlungskette: <span class="ex" data-de="Er kam herein, setzte sich und sagte …">Он вошёл, сел и сказа́л …</span></td></tr>
+      </tbody></table>
+      <h3>Wie die Paare gebildet werden</h3>
+      <ul>
+        <li>mit <b>Vorsilbe</b>: <span class="ex" data-de="lesen">чита́ть – прочита́ть</span>, <span class="ex" data-de="machen">де́лать – сде́лать</span>, <span class="ex" data-de="schreiben">писа́ть – написа́ть</span></li>
+        <li>mit anderem <b>Suffix</b>: <span class="ex" data-de="beginnen">начина́ть – нача́ть</span>, <span class="ex" data-de="kaufen">покупа́ть – купи́ть</span>, <span class="ex" data-de="fragen">спра́шивать – спроси́ть</span></li>
+        <li>mit ganz anderem <b>Stamm</b>: <span class="ex" data-de="sprechen – sagen">говори́ть – сказа́ть</span>, <span class="ex" data-de="nehmen">брать – взять</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-imp"><h2>Befehlsform</h2>
+      <p>Den Imperativ bildet man vom Präsensstamm (sie-Form ohne Endung): nach Vokal <b>-й</b>, nach Konsonant <b>-и</b> (wenn die ich-Form endbetont ist) oder <b>-ь</b>. Für «Sie» und die Mehrzahl hängt man <b>-те</b> an.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="lies! – lesen Sie!">чита́й! – чита́йте!</span></li>
+        <li><span class="ex" data-de="sprich! – sprechen Sie!">говори́! – говори́те!</span></li>
+        <li><span class="ex" data-de="setz dich! – setzen Sie sich!">сади́сь! – сади́тесь!</span></li>
+      </ul>
+      <p>Bitten formuliert man meist mit <span class="ex" data-de="bitte">пожа́луйста</span>; Gebote meist vollendet, Verbote unvollendet: <span class="ex" data-de="Ruf an! (einmal)">Позвони́!</span> – <span class="ex" data-de="Ruf nicht an!">Не звони́!</span></p>
+    </div>
+
+    <div class="sec" id="g-refl"><h2>Verben auf -ся</h2>
+      <p>Die Endung <b>-ся</b> (nach Vokal <b>-сь</b>) entspricht oft dem deutschen «sich», manchmal auch einem Passiv oder einer festen Bedeutung. Sie hängt an jede Verbform.</p>
+      <ul class="exl">
+        <li><span class="ex" data-de="sich waschen – ich wasche mich">мы́ться – я мо́юсь</span></li>
+        <li><span class="ex" data-de="lernen, studieren – ich studiere">учи́ться – я учу́сь</span></li>
+        <li><span class="ex" data-de="beginnen (von selbst): Der Unterricht beginnt.">Уро́к начина́ется.</span></li>
+      </ul>
+    </div>
+
+    <div class="sec" id="g-beweg"><h2>Verben der Bewegung</h2>
+      <p>Für «gehen» und «fahren» hat Russisch je zwei unvollendete Verben: eines für eine <b>Bewegung in eine Richtung</b> (gerade unterwegs), eines für <b>hin und zurück, wiederholt oder ziellos</b>.</p>
+      <table class="stack"><thead><tr><th></th><th>eine Richtung, jetzt</th><th>hin und zurück, regelmässig</th></tr></thead><tbody>
+        <tr><td><b>zu Fuss</b></td><td><span class="ex" data-de="Ich gehe (gerade) zur Arbeit.">Я иду́ на рабо́ту.</span></td><td><span class="ex" data-de="Ich gehe jeden Tag zur Arbeit.">Я хожу́ на рабо́ту ка́ждый день.</span></td></tr>
+        <tr><td><b>mit Fahrzeug</b></td><td><span class="ex" data-de="Wir fahren (gerade) nach Moskau.">Мы е́дем в Москву́.</span></td><td><span class="ex" data-de="Wir fahren oft nach Moskau.">Мы ча́сто е́здим в Москву́.</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px">Russisch unterscheidet streng zwischen zu Fuss (<b class="ru">идти́/ходи́ть</b>) und mit einem Fahrzeug (<b class="ru">е́хать/е́здить</b>). Vorsilben geben die Richtung an und machen das Verb vollendet: <span class="ex" data-de="hingehen, losgehen">пойти́</span>, <span class="ex" data-de="ankommen (zu Fuss)">прийти́</span>, <span class="ex" data-de="weggehen">уйти́</span>, <span class="ex" data-de="hineingehen">войти́</span>, <span class="ex" data-de="hinausgehen">вы́йти</span>.</p>
+    </div>
+
+    <h2 class="grp">Weiteres</h2>
+    <div class="sec" id="g-zahlen"><h2>Zahlen und Zählen</h2>
+      <p>Nach Zahlen steht das Nomen in einem bestimmten Fall – das richtet sich nach der <b>letzten Ziffer</b>:</p>
+      <table class="stack"><thead><tr><th>Zahl</th><th>Fall</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td>1 (21, 31 …)</td><td>Nominativ Einzahl</td><td><span class="ex" data-de="ein Jahr">оди́н год</span> <span class="ex" data-de="eine Minute">одна́ мину́та</span></td></tr>
+        <tr><td>2, 3, 4 (22 …)</td><td>Genitiv Einzahl</td><td><span class="ex" data-de="zwei Jahre">два го́да</span> <span class="ex" data-de="drei Minuten">три мину́ты</span></td></tr>
+        <tr><td>5–20, 25 …</td><td>Genitiv Mehrzahl</td><td><span class="ex" data-de="fünf Jahre">пять лет</span> <span class="ex" data-de="zehn Minuten">де́сять мину́т</span></td></tr>
+      </tbody></table>
+      <p style="margin-top:12px"><b class="ru">оди́н</b> und <b class="ru">два</b> richten sich nach dem Genus: <span class="ex">оди́н</span> (m.), <span class="ex">одна́</span> (f.), <span class="ex">одно́</span> (n.); <span class="ex">два</span> (m., n.), <span class="ex">две</span> (f.). «Jahre» heisst nach 5 und mehr <span class="ex" data-de="Jahre (Gen. Pl.)">лет</span>. Auch nach <span class="ex" data-de="wie viel">ско́лько</span>, <span class="ex" data-de="viel">мно́го</span>, <span class="ex" data-de="wenig">ма́ло</span> steht der Genitiv: <span class="ex" data-de="viele Leute">мно́го люде́й</span>.</p>
+    </div>
+
+    <div class="sec" id="g-zeitangaben"><h2>Uhrzeit und Datum</h2>
+      <ul class="exl">
+        <li><span class="ex" data-de="Wie spät ist es?">Кото́рый час?</span></li>
+        <li><span class="ex" data-de="Es ist ein Uhr.">Сейча́с час.</span></li>
+        <li><span class="ex" data-de="Es ist drei Uhr. (2–4: часа́)">Сейча́с три часа́.</span></li>
+        <li><span class="ex" data-de="Es ist sieben Uhr. (ab 5: часо́в)">Сейча́с семь часо́в.</span></li>
+        <li><span class="ex" data-de="um acht Uhr">в во́семь часо́в</span></li>
+        <li><span class="ex" data-de="am Montag">в понеде́льник</span></li>
+        <li><span class="ex" data-de="im Januar">в январе́</span></li>
+        <li><span class="ex" data-de="am fünften Mai">пя́того ма́я</span></li>
+      </ul>
+      <p>Wochentage stehen mit <b class="ru">в</b> + Akkusativ, Monate mit <b class="ru">в</b> + Präpositiv, das Datum als Ordnungszahl im Genitiv.</p>
+    </div>
+
+    <div class="sec" id="g-hoefl"><h2>Anrede und Namen</h2>
+      <p><b class="ru">ты</b> verwendet man mit Familie, Freunden und Kindern, <b class="ru">вы</b> mit Fremden, Vorgesetzten, Älteren – und für mehrere Personen. Höflich ist die Anrede mit <b>Vorname und Vatersname</b> (Patronym), zum Beispiel <span class="ex" data-de="Anna Iwanowna – Anna, Tochter des Iwan">А́нна Ива́новна</span> oder <span class="ex" data-de="Sergej Petrowitsch – Sergej, Sohn des Pjotr">Серге́й Петро́вич</span>.</p>
+      <p>Familiennamen haben männliche und weibliche Formen: <span class="ex" data-de="Iwanow (Mann)">Ивано́в</span> – <span class="ex" data-de="Iwanowa (Frau)">Ивано́ва</span>. Unter Freunden sind Kurzformen üblich: <span class="ex" data-de="Sascha (von Alexander/Alexandra)">Са́ша</span>, <span class="ex" data-de="Mascha (von Maria)">Ма́ша</span>.</p>
+    </div>
+
+    <div class="sec" id="g-laut"><h2>Zur Lautschrift</h2>
+      <p>Die Lautschrift auf den Karten folgt dem Internationalen Phonetischen Alphabet (IPA) und wird aus der betonten Schreibung erzeugt. Das Zeichen ˈ steht vor der betonten Silbe, ʲ bedeutet «weich». Die wichtigsten Zeichen:</p>
+      <table class="stack"><thead><tr><th>Zeichen</th><th>Aussprache</th><th>Beispiel</th></tr></thead><tbody>
+        <tr><td class="ipa">ɐ, ə</td><td>unbetontes a/o: kurzes offenes a bzw. dumpfes e wie in «bitte»</td><td><span class="ex">молоко́</span></td></tr>
+        <tr><td class="ipa">ɪ</td><td>unbetontes e/я: kurzes i wie in «bitte»</td><td><span class="ex">сестра́</span></td></tr>
+        <tr><td class="ipa">ɨ</td><td>ы: dumpfes i mit zurückgezogener Zunge</td><td><span class="ex">мы</span></td></tr>
+        <tr><td class="ipa">ʊ</td><td>unbetontes u: kurzes u</td><td><span class="ex">гуля́ть</span></td></tr>
+        <tr><td class="ipa">ɫ, lʲ</td><td>hartes dunkles l, weiches helles l</td><td><span class="ex">стол</span> <span class="ex">соль</span></td></tr>
+        <tr><td class="ipa">ʂ, ʐ</td><td>harte sch-Laute: ш, ж</td><td><span class="ex">шко́ла</span> <span class="ex">жена́</span></td></tr>
+        <tr><td class="ipa">tɕ, ɕː</td><td>weiche Laute: ч (tsch), щ (langes weiches sch)</td><td><span class="ex">чай</span> <span class="ex">борщ</span></td></tr>
+        <tr><td class="ipa">x, ts</td><td>х (ch wie in «Bach»), ц (z wie in «Zeit»)</td><td><span class="ex">хлеб</span> <span class="ex">центр</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script id="core">
+const VOCAB = `
+# Begrüssung & Ausdrücke
+Приве́т|Hallo
+Здра́вствуйте|Guten Tag (förmlich)
+Спаси́бо|Danke
+Пожа́луйста|Bitte; gern geschehen
+Да|ja
+Нет|nein
+До свида́ния|Auf Wiedersehen
+Пока́|Tschüss
+До́брое у́тро|Guten Morgen
+До́брый день|Guten Tag
+До́брый ве́чер|Guten Abend
+Споко́йной но́чи|Gute Nacht
+Извини́те|Entschuldigung (förmlich)
+Извини́|Entschuldigung (vertraut)
+Как дела́?|Wie geht's?
+Хорошо́|gut
+О́чень прия́тно|Sehr erfreut
+Меня́ зову́т …|Ich heisse …
+Как вас зову́т?|Wie heissen Sie?
+Как тебя́ зову́т?|Wie heisst du?
+Большо́е спаси́бо|Vielen Dank
+Я не понима́ю|Ich verstehe nicht
+Я понима́ю|Ich verstehe
+Я не зна́ю|Ich weiss nicht
+Коне́чно|natürlich
+Здра́вствуй|Hallo (vertraut)
+Отли́чно|ausgezeichnet
+Норма́льно|ganz gut, normal
+Пло́хо|schlecht
+Та́к себе|so lala
+Ничего́|macht nichts
+Прости́те|Verzeihung
+Не́ за что|Keine Ursache
+Добро́ пожа́ловать|Willkommen
+До за́втра|Bis morgen
+Мо́жет быть|vielleicht
+Ла́дно|okay, na gut
+Пра́вда?|Wirklich?
+Уда́чи|Viel Glück
+Всего́ хоро́шего|Alles Gute
+Поздравля́ю|Herzlichen Glückwunsch
+С днём рожде́ния|Alles Gute zum Geburtstag
+С Но́вым го́дом|Frohes neues Jahr
+Прия́тного аппети́та|Guten Appetit
+До ско́рой встре́чи|Bis bald
+Ничего́ стра́шного|Nicht schlimm
+Бу́дьте здоро́вы|Gesundheit! (beim Niesen)
+Счастли́вого пути́|Gute Reise
+Жаль|schade
+Осторо́жно|Vorsicht
+Сла́ва бо́гу|Gott sei Dank
+Ура́|hurra
+
+# Pronomen & Fragewörter
+я|ich
+ты|du
+он|er
+она́|sie (Sg.)
+оно́|es
+мы|wir
+вы|ihr; Sie
+они́|sie (Pl.)
+кто|wer
+что|was
+где|wo
+как|wie
+мой|mein
+твой|dein
+его́|sein (Besitz)
+её|ihr (Besitz, Sg.)
+наш|unser
+ваш|euer; Ihr
+их|ihr (Besitz, Pl.)
+э́тот|dieser
+когда́|wann
+почему́|warum
+куда́|wohin
+отку́да|woher
+ско́лько|wie viel
+како́й|welcher, was für ein
+здесь|hier
+там|dort
+всё|alles
+все|alle
+тот|jener
+свой|sein eigener (reflexiv)
+весь|ganz, all
+сам|selbst
+заче́м|wozu
+чей|wessen
+кото́рый|welcher (Relativpronomen)
+кто́-то|jemand
+что́-то|etwas
+никто́|niemand
+ка́ждый|jeder
+друго́й|anderer
+тако́й|solcher, so ein
+сюда́|hierher
+туда́|dorthin
+тут|hier (umgangssprachlich)
+так|so
+
+# Zahlen
+ноль|null
+оди́н|eins
+два|zwei
+три|drei
+четы́ре|vier
+пять|fünf
+шесть|sechs
+семь|sieben
+во́семь|acht
+де́вять|neun
+де́сять|zehn
+оди́ннадцать|elf
+двена́дцать|zwölf
+трина́дцать|dreizehn
+четы́рнадцать|vierzehn
+пятна́дцать|fünfzehn
+шестна́дцать|sechzehn
+семна́дцать|siebzehn
+восемна́дцать|achtzehn
+девятна́дцать|neunzehn
+два́дцать|zwanzig
+два́дцать оди́н|einundzwanzig
+три́дцать|dreissig
+со́рок|vierzig
+пятьдеся́т|fünfzig
+шестьдеся́т|sechzig
+се́мьдесят|siebzig
+во́семьдесят|achtzig
+девяно́сто|neunzig
+сто|hundert
+две́сти|zweihundert
+три́ста|dreihundert
+четы́реста|vierhundert
+пятьсо́т|fünfhundert
+ты́сяча|tausend
+две ты́сячи|zweitausend
+пять ты́сяч|fünftausend
+миллио́н|eine Million
+миллиа́рд|eine Milliarde
+пе́рвый|erster
+второ́й|zweiter
+тре́тий|dritter
+четвёртый|vierter
+пя́тый|fünfter
+шесто́й|sechster
+седьмо́й|siebter
+восьмо́й|achter
+девя́тый|neunter
+деся́тый|zehnter
+полови́на|Hälfte|полови́ны
+че́тверть|Viertel|че́тверти|f
+но́мер|Nummer|номера́
+число́|Zahl|чи́сла
+ци́фра|Ziffer|ци́фры
+па́ра|Paar|па́ры
+
+# Zeit
+вре́мя|Zeit|времена́|n
+день|Tag|дни|m
+неде́ля|Woche|неде́ли
+год|Jahr|го́ды
+час|Stunde|часы́
+сего́дня|heute
+за́втра|morgen
+вчера́|gestern
+сейча́с|jetzt
+у́тро|Morgen|у́тра
+ве́чер|Abend|вечера́
+ночь|Nacht|но́чи|f
+ме́сяц|Monat|ме́сяцы
+мину́та|Minute|мину́ты
+всегда́|immer
+никогда́|nie
+иногда́|manchmal
+ча́сто|oft
+уже́|schon
+ещё|noch
+пото́м|dann, später
+ра́но|früh
+по́здно|spät
+понеде́льник|Montag|понеде́льники
+вто́рник|Dienstag|вто́рники
+среда́|Mittwoch|сре́ды
+четве́рг|Donnerstag|четверги́
+пя́тница|Freitag|пя́тницы
+суббо́та|Samstag|суббо́ты
+воскресе́нье|Sonntag|воскресе́нья
+у́тром|am Morgen
+днём|tagsüber
+ве́чером|am Abend
+но́чью|in der Nacht
+весна́|Frühling|вёсны
+ле́то|Sommer|–
+о́сень|Herbst|–|f
+зима́|Winter|зи́мы
+послеза́втра|übermorgen
+позавчера́|vorgestern
+ско́ро|bald
+ре́дко|selten
+давно́|seit langem; vor langer Zeit
+секу́нда|Sekunde|секу́нды
+янва́рь|Januar|–|m
+февра́ль|Februar|–|m
+март|März|–
+апре́ль|April|–|m
+май|Mai|–
+ию́нь|Juni|–|m
+ию́ль|Juli|–|m
+а́вгуст|August|–
+сентя́брь|September|–|m
+октя́брь|Oktober|–|m
+ноя́брь|November|–|m
+дека́брь|Dezember|–|m
+выходны́е|Wochenende|–|pl
+пра́здник|Feiertag, Fest|пра́здники
+век|Jahrhundert|века́
+календа́рь|Kalender|календари́|m
+да́та|Datum|да́ты
+по́лдень|Mittag (12 Uhr)|–|m
+по́лночь|Mitternacht|–|f
+ка́ждый день|jeden Tag
+весь день|den ganzen Tag
+на про́шлой неде́ле|letzte Woche
+в сле́дующем году́|nächstes Jahr
+
+# Familie & Menschen
+семья́|Familie|се́мьи
+мать|Mutter|ма́тери|f
+оте́ц|Vater|отцы́
+ма́ма|Mama|ма́мы
+па́па|Papa|па́пы|m
+сын|Sohn|сыновья́
+дочь|Tochter|до́чери|f
+брат|Bruder|бра́тья
+сестра́|Schwester|сёстры
+челове́к|Mensch|лю́ди
+ребёнок|Kind|де́ти
+муж|Ehemann|мужья́
+жена́|Ehefrau|жёны
+друг|Freund|друзья́
+подру́га|Freundin|подру́ги
+роди́тели|Eltern|–|pl
+ба́бушка|Grossmutter|ба́бушки
+де́душка|Grossvater|де́душки|m
+мужчи́на|Mann|мужчи́ны|m
+же́нщина|Frau|же́нщины
+ма́льчик|Junge|ма́льчики
+де́вочка|Mädchen|де́вочки
+и́мя|Vorname|имена́|n
+молодо́й|jung
+ста́рый|alt
+де́вушка|junge Frau; Freundin|де́вушки
+па́рень|junger Mann; Freund|па́рни|m
+сосе́д|Nachbar|сосе́ди
+дя́дя|Onkel|дя́ди|m
+тётя|Tante|тёти
+внук|Enkel|вну́ки
+вну́чка|Enkelin|вну́чки
+гость|Gast|го́сти|m
+фами́лия|Nachname|фами́лии
+во́зраст|Alter|во́зрасты
+колле́га|Kollege, Kollegin|колле́ги|m
+знако́мый|Bekannter|знако́мые
+мла́дший|jünger
+ста́рший|älter
+жена́тый|verheiratet (Mann)
+за́мужем|verheiratet (Frau)
+сва́дьба|Hochzeit|сва́дьбы
+двою́родный брат|Cousin|двою́родные бра́тья
+двою́родная сестра́|Cousine|двою́родные сёстры
+племя́нник|Neffe|племя́нники
+ро́дственник|Verwandter|ро́дственники
+жени́х|Bräutigam|женихи́
+неве́ста|Braut|неве́сты
+холосто́й|ledig (Mann)
+поколе́ние|Generation|поколе́ния
+ребя́та|Leute, Jungs (umgangssprachlich)|–|pl
+
+# Körper & Gesundheit
+голова́|Kopf|го́ловы
+рука́|Hand, Arm|ру́ки
+нога́|Fuss, Bein|но́ги
+глаз|Auge|глаза́
+лицо́|Gesicht|ли́ца
+нос|Nase|носы́
+рот|Mund|рты
+у́хо|Ohr|у́ши
+зуб|Zahn|зу́бы
+во́лосы|Haare|–|pl
+се́рдце|Herz|сердца́
+те́ло|Körper|тела́
+врач|Arzt|врачи́
+больни́ца|Spital|больни́цы
+апте́ка|Apotheke|апте́ки
+лека́рство|Medikament|лека́рства
+боль|Schmerz|бо́ли|f
+здоро́вье|Gesundheit|–
+больно́й|krank
+здоро́вый|gesund
+спина́|Rücken|спи́ны
+живо́т|Bauch|животы́
+па́лец|Finger|па́льцы
+язы́к|Zunge; Sprache|языки́
+ше́я|Hals|ше́и
+го́рло|Kehle, Hals (innen)|го́рла
+плечо́|Schulter|пле́чи
+коле́но|Knie|коле́ни
+грудь|Brust|гру́ди|f
+кровь|Blut|–|f
+ко́жа|Haut|–
+кость|Knochen|ко́сти|f
+боле́знь|Krankheit|боле́зни|f
+температу́ра|Fieber; Temperatur|температу́ры
+просту́да|Erkältung|просту́ды
+ка́шель|Husten|–|m
+на́сморк|Schnupfen|–
+табле́тка|Tablette|табле́тки
+уста́лый|müde
+ско́рая по́мощь|Krankenwagen, Notarzt|–|f
+ра́на|Wunde|ра́ны
+реце́пт|Rezept|реце́пты
+зубно́й врач|Zahnarzt|зубны́е врачи́
+губа́|Lippe|гу́бы
+щека́|Wange|щёки
+бровь|Augenbraue|бро́ви|f
+подборо́док|Kinn|подборо́дки
+ло́коть|Ellbogen|ло́кти|m
+желу́док|Magen|желу́дки
+мозг|Gehirn|мозги́
+лёгкие|Lunge|–|pl
+аллерги́я|Allergie|аллерги́и
+
+# Essen & Trinken
+еда́|Essen|–
+вода́|Wasser|–
+хлеб|Brot|–
+молоко́|Milch|–
+ко́фе|Kaffee|–|m
+чай|Tee|–
+мя́со|Fleisch|–
+ры́ба|Fisch|ры́бы
+сыр|Käse|сыры́
+яйцо́|Ei|я́йца
+я́блоко|Apfel|я́блоки
+сок|Saft|со́ки
+пи́во|Bier|–
+вино́|Wein|ви́на
+суп|Suppe|супы́
+сала́т|Salat|сала́ты
+за́втрак|Frühstück|за́втраки
+обе́д|Mittagessen|обе́ды
+у́жин|Abendessen|у́жины
+рестора́н|Restaurant|рестора́ны
+вку́сный|lecker
+соль|Salz|–|f
+са́хар|Zucker|–
+ма́сло|Butter; Öl|–
+ку́рица|Huhn (Fleisch)|–
+рис|Reis|–
+карто́шка|Kartoffeln (umgangssprachlich)|–
+ово́щи|Gemüse|–|pl
+фру́кты|Obst|–|pl
+бана́н|Banane|бана́ны
+апельси́н|Orange|апельси́ны
+помидо́р|Tomate|помидо́ры
+огуре́ц|Gurke|огурцы́
+торт|Torte|то́рты
+моро́женое|Glace|–|n
+шокола́д|Schokolade|–
+кафе́|Café|–|n
+меню́|Speisekarte|–|n
+счёт|Rechnung|счета́
+ча́шка|Tasse|ча́шки
+стака́н|Glas|стака́ны
+таре́лка|Teller|таре́лки
+ло́жка|Löffel|ло́жки
+ви́лка|Gabel|ви́лки
+нож|Messer|ножи́
+буты́лка|Flasche|буты́лки
+голо́дный|hungrig
+во́дка|Wodka|–
+пе́рец|Pfeffer|–
+гру́ша|Birne|гру́ши
+лимо́н|Zitrone|лимо́ны
+виногра́д|Trauben|–
+клубни́ка|Erdbeeren|–
+лук|Zwiebel|–
+чесно́к|Knoblauch|–
+морко́вь|Karotte|–|f
+капу́ста|Kohl|–
+гриб|Pilz|грибы́
+борщ|Borschtsch|борщи́
+бутербро́д|belegtes Brot|бутербро́ды
+блин|Pfannkuchen (Blini)|блины́
+пирожо́к|kleine Pirogge|пирожки́
+пиро́г|Kuchen, Pirogge|пироги́
+ка́ша|Brei|ка́ши
+макаро́ны|Teigwaren|–|pl
+колбаса́|Wurst|колба́сы
+конфе́та|Bonbon, Praline|конфе́ты
+пече́нье|Gebäck, Kekse|–
+мёд|Honig|–
+варе́нье|Konfitüre|–
+смета́на|Sauerrahm|–
+тво́рог|Quark|–
+карто́фель|Kartoffel|–|m
+официа́нт|Kellner|официа́нты
+сла́дкий|süss
+о́стрый|scharf
+солёный|salzig
+горя́чий|heiss
+холо́дный|kalt
+
+# Haus & Wohnen
+дом|Haus|дома́
+кварти́ра|Wohnung|кварти́ры
+ко́мната|Zimmer|ко́мнаты
+ку́хня|Küche|ку́хни
+дверь|Tür|две́ри|f
+окно́|Fenster|о́кна
+стол|Tisch|столы́
+стул|Stuhl|сту́лья
+крова́ть|Bett|крова́ти|f
+ключ|Schlüssel|ключи́
+ва́нная|Badezimmer|ва́нные|f
+туале́т|Toilette|туале́ты
+спа́льня|Schlafzimmer|спа́льни
+гости́ная|Wohnzimmer|гости́ные|f
+эта́ж|Stockwerk|этажи́
+дива́н|Sofa|дива́ны
+шкаф|Schrank|шкафы́
+холоди́льник|Kühlschrank|холоди́льники
+телеви́зор|Fernseher|телеви́зоры
+часы́|Uhr|–|pl
+сад|Garten|сады́
+стена́|Wand|сте́ны
+пол|Boden|полы́
+балко́н|Balkon|балко́ны
+коридо́р|Flur|коридо́ры
+ле́стница|Treppe|ле́стницы
+лифт|Lift|ли́фты
+по́лка|Regal|по́лки
+ла́мпа|Lampe|ла́мпы
+зе́ркало|Spiegel|зеркала́
+плита́|Herd|пли́ты
+душ|Dusche|ду́ши
+ва́нна|Badewanne|ва́нны
+поду́шка|Kissen|поду́шки
+одея́ло|Bettdecke|одея́ла
+ковёр|Teppich|ковры́
+карти́на|Bild, Gemälde|карти́ны
+двор|Hof|дворы́
+кры́ша|Dach|кры́ши
+потоло́к|Zimmerdecke|потолки́
+ра́ковина|Lavabo, Spülbecken|ра́ковины
+стира́льная маши́на|Waschmaschine|стира́льные маши́ны
+забо́р|Zaun|забо́ры
+му́сор|Abfall|–
+аре́нда|Miete|–
+ую́тный|gemütlich
+чи́стый|sauber
+гря́зный|schmutzig
+
+# Stadt & Verkehr
+го́род|Stadt|города́
+у́лица|Strasse|у́лицы
+магази́н|Geschäft|магази́ны
+шко́ла|Schule|шко́лы
+вокза́л|Bahnhof|вокза́лы
+аэропо́рт|Flughafen|аэропо́рты
+метро́|U-Bahn|–|n
+авто́бус|Bus|авто́бусы
+маши́на|Auto|маши́ны
+по́езд|Zug|поезда́
+такси́|Taxi|–|n
+биле́т|Ticket, Fahrkarte|биле́ты
+гости́ница|Hotel|гости́ницы
+банк|Bank|ба́нки
+по́чта|Post|по́чты
+доро́га|Weg, Strasse|доро́ги
+остано́вка|Haltestelle|остано́вки
+напра́во|rechts, nach rechts
+нале́во|links, nach links
+пря́мо|geradeaus
+бли́зко|nah
+далеко́|weit
+дере́вня|Dorf|дере́вни
+пло́щадь|Platz|пло́щади|f
+мост|Brücke|мосты́
+парк|Park|па́рки
+ры́нок|Markt|ры́нки
+ста́нция|Station|ста́нции
+трамва́й|Tram|трамва́и
+велосипе́д|Velo|велосипе́ды
+самолёт|Flugzeug|самолёты
+центр|Zentrum|це́нтры
+музе́й|Museum|музе́и
+теа́тр|Theater|теа́тры
+кинотеа́тр|Kino|кинотеа́тры
+це́рковь|Kirche|це́ркви|f
+библиоте́ка|Bibliothek|библиоте́ки
+поли́ция|Polizei|–
+а́дрес|Adresse|адреса́
+ка́рта|Karte, Landkarte|ка́рты
+вход|Eingang|вхо́ды
+вы́ход|Ausgang|вы́ходы
+ря́дом|nebenan
+пешко́м|zu Fuss
+тролле́йбус|Trolleybus|тролле́йбусы
+кора́бль|Schiff|корабли́|m
+ка́сса|Kasse|ка́ссы
+светофо́р|Ampel|светофо́ры
+перекрёсток|Kreuzung|перекрёстки
+полице́йский|Polizist|полице́йские
+про́бка|Stau|про́бки
+пое́здка|Fahrt|пое́здки
+у́гол|Ecke|углы́
+тротуа́р|Gehsteig|тротуа́ры
+
+# Natur & Wetter
+пого́да|Wetter|–
+со́лнце|Sonne|–
+дождь|Regen|дожди́|m
+снег|Schnee|снега́
+ве́тер|Wind|ве́тры
+не́бо|Himmel|небеса́
+мо́ре|Meer|моря́
+река́|Fluss|ре́ки
+гора́|Berg|го́ры
+лес|Wald|леса́
+де́рево|Baum|дере́вья
+цвето́к|Blume|цветы́
+хо́лодно|es ist kalt
+тепло́|es ist warm
+жа́рко|es ist heiss
+приро́да|Natur|–
+луна́|Mond|–
+звезда́|Stern|звёзды
+о́блако|Wolke|облака́
+тума́н|Nebel|тума́ны
+гроза́|Gewitter|гро́зы
+о́зеро|See|озёра
+по́ле|Feld|поля́
+трава́|Gras|–
+земля́|Erde|зе́мли
+о́стров|Insel|острова́
+пляж|Strand|пля́жи
+во́здух|Luft|–
+со́лнечно|es ist sonnig
+тёплый|warm
+жара́|Hitze|–
+ка́мень|Stein|ка́мни|m
+песо́к|Sand|–
+бе́рег|Ufer, Küste|берега́
+ого́нь|Feuer|огни́|m
+лёд|Eis|–
+лист|Blatt|ли́стья
+мо́крый|nass
+сухо́й|trocken
+кли́мат|Klima|–
+гра́дус|Grad|гра́дусы
+ра́дуга|Regenbogen|ра́дуги
+пусты́ня|Wüste|пусты́ни
+доли́на|Tal|доли́ны
+
+# Tiere
+соба́ка|Hund|соба́ки
+ко́шка|Katze|ко́шки
+пти́ца|Vogel|пти́цы
+ло́шадь|Pferd|ло́шади|f
+коро́ва|Kuh|коро́вы
+живо́тное|Tier|живо́тные|n
+кот|Kater|коты́
+мышь|Maus|мы́ши|f
+медве́дь|Bär|медве́ди|m
+волк|Wolf|во́лки
+свинья́|Schwein|сви́ньи
+ку́рица|Huhn|ку́ры
+ры́бка|Fischchen|ры́бки
+лиса́|Fuchs|ли́сы
+за́яц|Hase|за́йцы
+овца́|Schaf|о́вцы
+коза́|Ziege|ко́зы
+у́тка|Ente|у́тки
+бе́лка|Eichhörnchen|бе́лки
+слон|Elefant|слоны́
+лев|Löwe|львы
+тигр|Tiger|ти́гры
+обезья́на|Affe|обезья́ны
+змея́|Schlange|зме́и
+лягу́шка|Frosch|лягу́шки
+насеко́мое|Insekt|насеко́мые|n
+му́ха|Fliege|му́хи
+кома́р|Mücke|комары́
+пчела́|Biene|пчёлы
+ба́бочка|Schmetterling|ба́бочки
+пау́к|Spinne|пауки́
+кит|Wal|киты́
+дельфи́н|Delfin|дельфи́ны
+оле́нь|Hirsch|оле́ни|m
+воробе́й|Spatz|воробьи́
+воро́на|Krähe|воро́ны
+орёл|Adler|орлы́
+попуга́й|Papagei|попуга́и
+черепа́ха|Schildkröte|черепа́хи
+верблю́д|Kamel|верблю́ды
+
+# Farben & Eigenschaften
+цвет|Farbe|цвета́
+кра́сный|rot
+си́ний|blau (dunkelblau)
+зелёный|grün
+жёлтый|gelb
+чёрный|schwarz
+бе́лый|weiss
+хоро́ший|gut
+плохо́й|schlecht
+большо́й|gross
+ма́ленький|klein
+но́вый|neu
+краси́вый|schön
+дорого́й|teuer; lieb
+дешёвый|billig
+голубо́й|hellblau
+се́рый|grau
+кори́чневый|braun
+ора́нжевый|orange
+ро́зовый|rosa
+фиоле́товый|violett
+интере́сный|interessant
+ску́чный|langweilig
+лёгкий|leicht
+тру́дный|schwierig
+бы́стрый|schnell
+ме́дленный|langsam
+дли́нный|lang
+коро́ткий|kurz
+высо́кий|hoch, gross (Person)
+ни́зкий|niedrig
+си́льный|stark
+сла́бый|schwach
+весёлый|fröhlich
+гру́стный|traurig
+до́брый|gut(herzig)
+пра́вильный|richtig
+ва́жный|wichtig
+свобо́дный|frei
+за́нятый|beschäftigt
+широ́кий|breit
+у́зкий|eng
+то́лстый|dick
+худо́й|dünn, mager
+тяжёлый|schwer (Gewicht)
+у́мный|klug
+глу́пый|dumm
+злой|böse
+бога́тый|reich
+бе́дный|arm
+пусто́й|leer
+по́лный|voll
+непра́вильный|falsch
+изве́стный|bekannt, berühmt
+гла́вный|Haupt-, wichtigster
+ти́хий|leise, ruhig
+гро́мкий|laut
+мя́гкий|weich
+твёрдый|hart
+глубо́кий|tief
+све́тлый|hell
+тёмный|dunkel
+настоя́щий|echt
+удо́бный|bequem
+опа́сный|gefährlich
+счастли́вый|glücklich
+
+# Arbeit & Schule
+рабо́та|Arbeit|рабо́ты
+учи́тель|Lehrer|учителя́|m
+студе́нт|Student|студе́нты
+университе́т|Universität|университе́ты
+кни́га|Buch|кни́ги
+сло́во|Wort|слова́
+вопро́с|Frage|вопро́сы
+отве́т|Antwort|отве́ты
+уро́к|Lektion, Schulstunde|уро́ки
+ру́чка|Kugelschreiber|ру́чки
+о́фис|Büro|о́фисы
+профе́ссия|Beruf|профе́ссии
+учени́к|Schüler|ученики́
+студе́нтка|Studentin|студе́нтки
+учи́тельница|Lehrerin|учи́тельницы
+класс|Klasse|кла́ссы
+экза́мен|Prüfung|экза́мены
+зада́ние|Aufgabe|зада́ния
+тетра́дь|Heft|тетра́ди|f
+каранда́ш|Bleistift|карандаши́
+слова́рь|Wörterbuch|словари́|m
+оши́бка|Fehler|оши́бки
+фи́рма|Firma|фи́рмы
+нача́льник|Chef|нача́льники
+зарпла́та|Lohn|зарпла́ты
+бума́га|Papier|–
+предложе́ние|Satz; Vorschlag|предложе́ния
+пра́вило|Regel|пра́вила
+доска́|Wandtafel|до́ски
+дома́шнее зада́ние|Hausaufgabe|дома́шние зада́ния
+переры́в|Pause|переры́вы
+собра́ние|Sitzung|собра́ния
+прое́кт|Projekt|прое́кты
+докуме́нт|Dokument|докуме́нты
+догово́р|Vertrag|догово́ры
+клие́нт|Kunde|клие́нты
+инжене́р|Ingenieur|инжене́ры
+юри́ст|Jurist|юри́сты
+продаве́ц|Verkäufer|продавцы́
+води́тель|Fahrer|води́тели|m
+по́вар|Koch|повара́
+медсестра́|Krankenschwester|медсёстры
+журнали́ст|Journalist|журнали́сты
+программи́ст|Programmierer|программи́сты
+бизнесме́н|Geschäftsmann|бизнесме́ны
+рабо́чий|Arbeiter|рабо́чие
+пенсионе́р|Rentner|пенсионе́ры
+о́тпуск|Urlaub (Arbeit)|отпуска́
+кани́кулы|Schulferien|–|pl
+уче́бник|Lehrbuch|уче́бники
+исто́рия|Geschichte|исто́рии
+матема́тика|Mathematik|–
+фи́зика|Physik|–
+хи́мия|Chemie|–
+биоло́гия|Biologie|–
+литерату́ра|Literatur|–
+му́зыка|Musik|–
+о́пыт|Erfahrung|о́пыты
+
+# Kleidung
+оде́жда|Kleidung|–
+руба́шка|Hemd|руба́шки
+брю́ки|Hose|–|pl
+пла́тье|Kleid|пла́тья
+ку́ртка|Jacke|ку́ртки
+о́бувь|Schuhe (Schuhwerk)|–|f
+футбо́лка|T-Shirt|футбо́лки
+джи́нсы|Jeans|–|pl
+ю́бка|Rock|ю́бки
+сви́тер|Pullover|сви́теры
+пальто́|Mantel|–|n
+ша́пка|Mütze|ша́пки
+шарф|Schal|ша́рфы
+перча́тка|Handschuh|перча́тки
+носо́к|Socke|носки́
+ту́фли|Schuhe (Halbschuhe)|–|pl
+сапо́г|Stiefel|сапоги́
+кроссо́вки|Turnschuhe|–|pl
+су́мка|Tasche|су́мки
+очки́|Brille|–|pl
+костю́м|Anzug|костю́мы
+реме́нь|Gürtel|ремни́|m
+га́лстук|Krawatte|га́лстуки
+зо́нтик|Regenschirm|зо́нтики
+карма́н|Hosentasche|карма́ны
+пу́говица|Knopf|пу́говицы
+разме́р|Grösse (Kleidung)|разме́ры
+кольцо́|Ring|ко́льца
+серьга́|Ohrring|се́рьги
+пижа́ма|Pyjama|пижа́мы
+
+# Gefühle
+любо́вь|Liebe|–|f
+ра́дость|Freude|–|f
+сча́стье|Glück|–
+страх|Angst|–
+рад|froh (Kurzform)
+чу́вство|Gefühl|чу́вства
+наде́жда|Hoffnung|наде́жды
+мечта́|Traum (Wunsch)|мечты́
+сон|Traum; Schlaf|сны
+улы́бка|Lächeln|улы́бки
+смех|Lachen|–
+грусть|Traurigkeit|–|f
+серди́тый|wütend
+споко́йный|ruhig
+ску́чно|es ist langweilig
+ве́село|es ist lustig
+стра́шно|es ist beängstigend
+слёзы|Tränen|–|pl
+гнев|Zorn|–
+не́рвный|nervös
+удивлённый|überrascht
+го́рдый|stolz
+одино́кий|einsam
+влюблённый|verliebt
+стыд|Scham|–
+ре́вность|Eifersucht|–|f
+дове́рие|Vertrauen|–
+уваже́ние|Respekt|–
+настрое́ние|Stimmung, Laune|настрое́ния
+
+# Präpositionen & Konjunktionen
+в|in
+на|auf
+и|und
+а|und, aber (Gegensatz)
+но|aber
+и́ли|oder
+с|mit; von (herab)
+без|ohne
+для|für
+из|aus
+от|von
+до|bis
+к|zu (Richtung)
+у|bei
+по́сле|nach (zeitlich)
+пе́ред|vor
+под|unter
+над|über (räumlich)
+за|hinter; für
+о|über (Thema), von
+е́сли|wenn, falls
+потому́ что|weil
+поэ́тому|deshalb
+что|dass
+что́бы|damit, um zu
+ме́жду|zwischen
+о́коло|neben; ungefähr
+по|entlang; über (Medium)
+че́рез|durch; in (Zeit)
+во вре́мя|während
+про|über (Thema, umgangssprachlich)
+то́же|auch
+та́кже|ebenfalls
+то́лько|nur
+да́же|sogar
+хотя́|obwohl
+ли|ob (Fragepartikel)
+как бу́дто|als ob
+вме́сто|anstatt
+кро́ме|ausser
+про́тив|gegen
+вокру́г|um … herum
+внутри́|innen
+снару́жи|aussen
+напро́тив|gegenüber
+ни … ни|weder … noch
+
+# Adverbien
+о́чень|sehr
+мно́го|viel
+ма́ло|wenig
+немно́го|ein bisschen
+не|nicht
+до́ма|zu Hause
+домо́й|nach Hause
+вме́сте|zusammen
+бы́стро|schnell
+ме́дленно|langsam
+мо́жно|man darf, es ist erlaubt
+на́до|man muss
+ну́жно|nötig, man muss
+нельзя́|man darf nicht
+бо́льше|mehr
+ме́ньше|weniger
+сли́шком|zu (sehr)
+почти́|fast
+везде́|überall
+нигде́|nirgends
+опя́ть|wieder
+сра́зу|sofort
+обы́чно|normalerweise
+по-ру́сски|auf Russisch
+по-неме́цки|auf Deutsch
+по-англи́йски|auf Englisch
+вот|da, hier (ist)
+дово́льно|ziemlich
+совсе́м|ganz, völlig
+то́чно|genau
+наве́рное|wahrscheinlich
+где́-то|irgendwo
+наверху́|oben
+внизу́|unten
+впереди́|vorne
+сза́ди|hinten
+гро́мко|laut
+ти́хо|leise
+сно́ва|erneut
+наконе́ц|endlich
+вдруг|plötzlich
+гото́в|bereit (Kurzform)
+ли́чно|persönlich
+действи́тельно|wirklich, tatsächlich
+наприме́р|zum Beispiel
+вообще́|überhaupt
+
+# Freizeit & Reisen
+о́тдых|Erholung|–
+путеше́ствие|Reise|путеше́ствия
+па́спорт|Pass|паспорта́
+чемода́н|Koffer|чемода́ны
+спорт|Sport|–
+футбо́л|Fussball|–
+игра́|Spiel|и́гры
+фильм|Film|фи́льмы
+кино́|Kino (Filmkunst)|–|n
+пе́сня|Lied|пе́сни
+конце́рт|Konzert|конце́рты
+пода́рок|Geschenk|пода́рки
+тури́ст|Tourist|тури́сты
+ви́за|Visum|ви́зы
+грани́ца|Grenze|грани́цы
+экску́рсия|Ausflug, Führung|экску́рсии
+фотогра́фия|Foto|фотогра́фии
+мяч|Ball|мячи́
+пла́вание|Schwimmen|–
+бассе́йн|Schwimmbad|бассе́йны
+хокке́й|Eishockey|–
+вы́ставка|Ausstellung|вы́ставки
+хо́бби|Hobby|–|n
+ша́хматы|Schach|–|pl
+вечери́нка|Party|вечери́нки
+гита́ра|Gitarre|гита́ры
+рома́н|Roman|рома́ны
+стихи́|Gedichte|–|pl
+да́ча|Datscha, Ferienhaus|да́чи
+прогу́лка|Spaziergang|прогу́лки
+лы́жи|Ski|–|pl
+пала́тка|Zelt|пала́тки
+ры́балка|Angeln|–
+та́можня|Zoll|–
+
+# Einkaufen & Geld
+де́ньги|Geld|–|pl
+цена́|Preis|це́ны
+рубль|Rubel|рубли́|m
+поку́пка|Einkauf|поку́пки
+ка́рточка|Karte (Bankkarte)|ка́рточки
+нали́чные|Bargeld|–|pl
+сда́ча|Wechselgeld|–
+ски́дка|Rabatt|ски́дки
+това́р|Ware|това́ры
+супермарке́т|Supermarkt|супермарке́ты
+откры́то|geöffnet
+закры́то|geschlossen
+беспла́тно|gratis
+копе́йка|Kopeke|копе́йки
+е́вро|Euro|–|m
+франк|Franken|фра́нки
+паке́т|Tüte|паке́ты
+килогра́мм|Kilogramm|килогра́ммы
+литр|Liter|ли́тры
+шту́ка|Stück|шту́ки
+банкома́т|Bankomat|банкома́ты
+кошелёк|Portemonnaie|кошельки́
+чек|Quittung|че́ки
+креди́т|Kredit|креди́ты
+
+# Technik & Medien
+телефо́н|Telefon|телефо́ны
+компью́тер|Computer|компью́теры
+интерне́т|Internet|–
+письмо́|Brief|пи́сьма
+сообще́ние|Nachricht|сообще́ния
+газе́та|Zeitung|газе́ты
+моби́льный телефо́н|Handy|моби́льные телефо́ны
+ноутбу́к|Laptop|ноутбу́ки
+сайт|Website|са́йты
+электро́нная по́чта|E-Mail|–|f
+журна́л|Zeitschrift|журна́лы
+но́вости|Nachrichten (News)|–|pl
+ра́дио|Radio|–|n
+програ́мма|Programm, Sendung|програ́ммы
+паро́ль|Passwort|паро́ли|m
+экра́н|Bildschirm|экра́ны
+клавиату́ра|Tastatur|клавиату́ры
+заря́дка|Ladegerät|заря́дки
+приложе́ние|App; Anhang|приложе́ния
+файл|Datei|фа́йлы
+ка́мера|Kamera|ка́меры
+звоно́к|Anruf; Klingel|звонки́
+сеть|Netz|се́ти|f
+ви́део|Video|–|n
+
+# Länder & Sprachen
+страна́|Land|стра́ны
+Росси́я|Russland|–
+Швейца́рия|Schweiz|–
+Герма́ния|Deutschland|–
+ру́сский язы́к|Russisch (Sprache)|–
+неме́цкий язы́к|Deutsch (Sprache)|–
+ру́сский|Russe; russisch|ру́сские
+ру́сская|Russin|ру́сские
+не́мец|Deutscher|не́мцы
+не́мка|Deutsche|не́мки
+Москва́|Moskau|–
+А́встрия|Österreich|–
+Фра́нция|Frankreich|–
+Ита́лия|Italien|–
+Евро́па|Europa|–
+англи́йский язы́к|Englisch (Sprache)|–
+францу́зский язы́к|Französisch (Sprache)|–
+швейца́рец|Schweizer|швейца́рцы
+швейца́рка|Schweizerin|швейца́рки
+иностра́нец|Ausländer|иностра́нцы
+столи́ца|Hauptstadt|столи́цы
+Испа́ния|Spanien|–
+А́нглия|England|–
+Аме́рика|Amerika|–
+Кита́й|China|–
+Япо́ния|Japan|–
+Украи́на|Ukraine|–
+Санкт-Петербу́рг|Sankt Petersburg|–
+наро́д|Volk|наро́ды
+культу́ра|Kultur|культу́ры
+ро́дина|Heimat|–
+мир|Welt; Frieden|миры́
+се́вер|Norden|–
+юг|Süden|–
+за́пад|Westen|–
+восто́к|Osten|–
+
+# Staat & Gesellschaft
+пробле́ма|Problem|пробле́мы
+ме́сто|Ort, Platz|места́
+иде́я|Idee|иде́и
+мне́ние|Meinung|мне́ния
+реше́ние|Entscheidung, Lösung|реше́ния
+госуда́рство|Staat|госуда́рства
+прави́тельство|Regierung|прави́тельства
+президе́нт|Präsident|президе́нты
+зако́н|Gesetz|зако́ны
+пра́во|Recht|права́
+война́|Krieg|во́йны
+о́бщество|Gesellschaft|–
+поли́тика|Politik|–
+эконо́мика|Wirtschaft|–
+свобо́да|Freiheit|–
+причи́на|Grund, Ursache|причи́ны
+результа́т|Ergebnis|результа́ты
+цель|Ziel|це́ли|f
+собы́тие|Ereignis|собы́тия
+компа́ния|Firma, Gesellschaft|компа́нии
+вы́боры|Wahlen|–|pl
+суд|Gericht|суды́
+а́рмия|Armee|а́рмии
+нау́ка|Wissenschaft|нау́ки
+иссле́дование|Forschung|иссле́дования
+рели́гия|Religion|рели́гии
+би́знес|Business|–
+разви́тие|Entwicklung|–
+
+# Phrasen: Kennenlernen
+Меня́ зову́т А́нна.|Ich heisse Anna.
+Я из Швейца́рии.|Ich komme aus der Schweiz.
+Я живу́ в Цю́рихе.|Ich wohne in Zürich.
+Отку́да ты?|Woher kommst du?
+Где ты живёшь?|Wo wohnst du?
+Ско́лько тебе́ лет?|Wie alt bist du?
+Мне три́дцать лет.|Ich bin dreissig Jahre alt.
+Кем ты рабо́таешь?|Was arbeitest du?
+Я рабо́таю инжене́ром.|Ich arbeite als Ingenieur.
+У меня́ есть брат и сестра́.|Ich habe einen Bruder und eine Schwester.
+У тебя́ есть де́ти?|Hast du Kinder?
+Ты жена́т?|Bist du verheiratet? (zu einem Mann)
+Я учу́ ру́сский язы́к.|Ich lerne Russisch.
+Я немно́го говорю́ по-ру́сски.|Ich spreche ein bisschen Russisch.
+Что ты де́лаешь в свобо́дное вре́мя?|Was machst du in der Freizeit?
+Мне нра́вится чита́ть.|Ich lese gern.
+Как у тебя́ дела́?|Wie geht es dir?
+У меня́ всё хорошо́.|Mir geht es gut.
+Рад тебя́ ви́деть.|Schön, dich zu sehen. (m.)
+Ра́да тебя́ ви́деть.|Schön, dich zu sehen. (f.)
+Дава́й на ты?|Wollen wir uns duzen?
+Вот мой но́мер телефо́на.|Hier ist meine Telefonnummer.
+
+# Phrasen: Verstehen & Lernen
+Повтори́те, пожа́луйста.|Wiederholen Sie bitte.
+Говори́те ме́дленнее, пожа́луйста.|Sprechen Sie bitte langsamer.
+Что э́то зна́чит?|Was bedeutet das?
+Как э́то сказа́ть по-ру́сски?|Wie sagt man das auf Russisch?
+Как пи́шется э́то сло́во?|Wie schreibt man dieses Wort?
+Вы говори́те по-неме́цки?|Sprechen Sie Deutsch?
+Вы говори́те по-англи́йски?|Sprechen Sie Englisch?
+Я не по́нял.|Ich habe nicht verstanden. (m.)
+Я не поняла́.|Ich habe nicht verstanden. (f.)
+Напиши́те, пожа́луйста.|Schreiben Sie es bitte auf.
+У меня́ вопро́с.|Ich habe eine Frage.
+Мо́жно вопро́с?|Darf ich etwas fragen?
+Я забы́л сло́во.|Ich habe das Wort vergessen. (m.)
+Э́то пра́вильно?|Ist das richtig?
+Я ещё пло́хо говорю́ по-ру́сски.|Ich spreche noch schlecht Russisch.
+
+# Phrasen: Unterwegs
+Где нахо́дится вокза́л?|Wo ist der Bahnhof?
+Как пройти́ к метро́?|Wie komme ich zur U-Bahn?
+Э́то далеко́?|Ist das weit?
+Где туале́т?|Wo ist die Toilette?
+Оди́н биле́т до Москвы́, пожа́луйста.|Eine Fahrkarte nach Moskau, bitte.
+Когда́ отхо́дит по́езд?|Wann fährt der Zug ab?
+Како́й авто́бус идёт в центр?|Welcher Bus fährt ins Zentrum?
+Останови́те здесь, пожа́луйста.|Halten Sie bitte hier.
+Я заблуди́лся.|Ich habe mich verirrt. (m.)
+Я заблуди́лась.|Ich habe mich verirrt. (f.)
+У вас есть свобо́дный но́мер?|Haben Sie ein freies Zimmer?
+Я заброни́ровал но́мер.|Ich habe ein Zimmer reserviert. (m.)
+Во ско́лько за́втрак?|Um wie viel Uhr ist das Frühstück?
+Вы́зовите такси́, пожа́луйста.|Rufen Sie bitte ein Taxi.
+Мне на́до в аэропо́рт.|Ich muss zum Flughafen.
+
+# Phrasen: Einkaufen & Restaurant
+Ско́лько э́то сто́ит?|Wie viel kostet das?
+Э́то сли́шком до́рого.|Das ist zu teuer.
+Мо́жно посмотре́ть?|Darf ich mal sehen?
+Я про́сто смотрю́.|Ich schaue nur.
+Мо́жно заплати́ть ка́ртой?|Kann ich mit Karte zahlen?
+Я возьму́ э́то.|Ich nehme das.
+У вас есть …?|Haben Sie …?
+Меню́, пожа́луйста.|Die Speisekarte, bitte.
+Что вы посове́туете?|Was empfehlen Sie?
+Я бы хоте́л ко́фе.|Ich hätte gern einen Kaffee. (m.)
+Я бы хоте́ла ко́фе.|Ich hätte gern einen Kaffee. (f.)
+Счёт, пожа́луйста.|Die Rechnung, bitte.
+Бы́ло о́чень вку́сно.|Es war sehr lecker.
+Я вегетариа́нец.|Ich bin Vegetarier.
+Без са́хара, пожа́луйста.|Ohne Zucker, bitte.
+Сто́лик на двои́х, пожа́луйста.|Einen Tisch für zwei, bitte.
+Сда́чи не на́до.|Stimmt so.
+
+# Phrasen: Alltag & Höflichkeit
+Бу́дьте добры́, …|Seien Sie so gut, … (höfliche Bitte)
+Не беспоко́йтесь.|Machen Sie sich keine Sorgen.
+С удово́льствием.|Mit Vergnügen.
+Я согла́сен.|Ich bin einverstanden. (m.)
+Я согла́сна.|Ich bin einverstanden. (f.)
+Мне ка́жется, …|Mir scheint, …
+По-мо́ему, …|Meiner Meinung nach …
+Ничего́ себе́!|Na so was!
+Како́й у́жас!|Wie schrecklich!
+Как интере́сно!|Wie interessant!
+Мне всё равно́.|Mir ist das egal.
+Я спешу́.|Ich habe es eilig.
+Дава́й встре́тимся за́втра.|Treffen wir uns morgen.
+Кото́рый час?|Wie spät ist es?
+Сейча́с три часа́.|Es ist jetzt drei Uhr.
+Я опа́здываю.|Ich verspäte mich.
+Спаси́бо за по́мощь.|Danke für die Hilfe.
+Всё в поря́дке.|Alles in Ordnung.
+
+# Phrasen: Notfall
+Помоги́те!|Hilfe!
+Вы́зовите врача́!|Rufen Sie einen Arzt!
+Вы́зовите поли́цию!|Rufen Sie die Polizei!
+Мне пло́хо.|Mir geht es schlecht.
+У меня́ боли́т голова́.|Ich habe Kopfschmerzen.
+У меня́ температу́ра.|Ich habe Fieber.
+Мне ну́жен врач.|Ich brauche einen Arzt.
+Где ближа́йшая апте́ка?|Wo ist die nächste Apotheke?
+У меня́ аллерги́я на …|Ich bin allergisch gegen …
+Я потеря́л па́спорт.|Ich habe meinen Pass verloren. (m.)
+У меня́ укра́ли кошелёк.|Mir wurde das Portemonnaie gestohlen.
+Пожа́р!|Feuer!
+Э́то сро́чно.|Es ist dringend.
+
+`;
+const VERB_DATA = `
+sein|bin,bist,ist,sind,seid,sind|gewesen|s|быть|–|–|был,была́,бы́ло,бы́ли
+lesen|lese,liest,liest,lesen,lest,lesen|gelesen|h|чита́ть|прочита́ть|чита́ю,чита́ешь,чита́ют|чита́л,чита́ла
+schreiben|schreibe,schreibst,schreibt,schreiben,schreibt,schreiben|geschrieben|h|писа́ть|написа́ть|пишу́,пи́шешь,пи́шут|писа́л,писа́ла
+sprechen, sagen|spreche,sprichst,spricht,sprechen,sprecht,sprechen|gesprochen|h|говори́ть|сказа́ть|говорю́,говори́шь,говоря́т|говори́л,говори́ла
+machen|mache,machst,macht,machen,macht,machen|gemacht|h|де́лать|сде́лать|де́лаю,де́лаешь,де́лают|де́лал,де́лала
+arbeiten|arbeite,arbeitest,arbeitet,arbeiten,arbeitet,arbeiten|gearbeitet|h|рабо́тать|–|рабо́таю,рабо́таешь,рабо́тают|рабо́тал,рабо́тала
+wohnen, leben|wohne,wohnst,wohnt,wohnen,wohnt,wohnen|gewohnt|h|жить|–|живу́,живёшь,живу́т|жил,жила́
+gehen (zu Fuss)|gehe,gehst,geht,gehen,geht,gehen|gegangen|s|идти́|пойти́|иду́,идёшь,иду́т|шёл,шла,шло,шли
+fahren|fahre,fährst,fährt,fahren,fahrt,fahren|gefahren|s|е́хать|пое́хать|е́ду,е́дешь,е́дут|е́хал,е́хала
+essen|esse,isst,isst,essen,esst,essen|gegessen|h|есть|съесть|ем,ешь,ест,еди́м,еди́те,едя́т|ел,е́ла
+trinken|trinke,trinkst,trinkt,trinken,trinkt,trinken|getrunken|h|пить|вы́пить|пью,пьёшь,пьют|пил,пила́
+wissen|weiss,weisst,weiss,wissen,wisst,wissen|gewusst|h|знать|–|зна́ю,зна́ешь,зна́ют|знал,зна́ла
+verstehen|verstehe,verstehst,versteht,verstehen,versteht,verstehen|verstanden|h|понима́ть|поня́ть|понима́ю,понима́ешь,понима́ют|понима́л,понима́ла
+wollen|will,willst,will,wollen,wollt,wollen|gewollt|h|хоте́ть|захоте́ть|хочу́,хо́чешь,хо́чет,хоти́м,хоти́те,хотя́т|хоте́л,хоте́ла
+können|kann,kannst,kann,können,könnt,können|gekonnt|h|мочь|смочь|могу́,мо́жешь,мо́гут|мог,могла́,могло́,могли́
+lieben|liebe,liebst,liebt,lieben,liebt,lieben|geliebt|h|люби́ть|полюби́ть|люблю́,лю́бишь,лю́бят|люби́л,люби́ла
+sehen|sehe,siehst,sieht,sehen,seht,sehen|gesehen|h|ви́деть|уви́деть|ви́жу,ви́дишь,ви́дят|ви́дел,ви́дела
+hören|höre,hörst,hört,hören,hört,hören|gehört|h|слы́шать|услы́шать|слы́шу,слы́шишь,слы́шат|слы́шал,слы́шала
+zuhören, hören (Musik)|höre zu,hörst zu,hört zu,hören zu,hört zu,hören zu|zugehört|h|слу́шать|послу́шать|слу́шаю,слу́шаешь,слу́шают|слу́шал,слу́шала
+denken|denke,denkst,denkt,denken,denkt,denken|gedacht|h|ду́мать|поду́мать|ду́маю,ду́маешь,ду́мают|ду́мал,ду́мала
+lernen (etwas)|lerne,lernst,lernt,lernen,lernt,lernen|gelernt|h|учи́ть|вы́учить|учу́,у́чишь,у́чат|учи́л,учи́ла
+studieren, zur Schule gehen|studiere,studierst,studiert,studieren,studiert,studieren|studiert|h|учи́ться|–|учу́сь,у́чишься,у́чатся|учи́лся,учи́лась
+geben|gebe,gibst,gibt,geben,gebt,geben|gegeben|h|дава́ть|дать|даю́,даёшь,даю́т|дава́л,дава́ла
+nehmen|nehme,nimmst,nimmt,nehmen,nehmt,nehmen|genommen|h|брать|взять|беру́,берёшь,беру́т|брал,брала́
+kaufen|kaufe,kaufst,kauft,kaufen,kauft,kaufen|gekauft|h|покупа́ть|купи́ть|покупа́ю,покупа́ешь,покупа́ют|покупа́л,покупа́ла
+bezahlen|bezahle,bezahlst,bezahlt,bezahlen,bezahlt,bezahlen|bezahlt|h|плати́ть|заплати́ть|плачу́,пла́тишь,пла́тят|плати́л,плати́ла
+öffnen|öffne,öffnest,öffnet,öffnen,öffnet,öffnen|geöffnet|h|открыва́ть|откры́ть|открыва́ю,открыва́ешь,открыва́ют|открыва́л,открыва́ла
+schliessen|schliesse,schliesst,schliesst,schliessen,schliesst,schliessen|geschlossen|h|закрыва́ть|закры́ть|закрыва́ю,закрыва́ешь,закрыва́ют|закрыва́л,закрыва́ла
+beginnen|beginne,beginnst,beginnt,beginnen,beginnt,beginnen|begonnen|h|начина́ть|нача́ть|начина́ю,начина́ешь,начина́ют|начина́л,начина́ла
+beenden|beende,beendest,beendet,beenden,beendet,beenden|beendet|h|зака́нчивать|зако́нчить|зака́нчиваю,зака́нчиваешь,зака́нчивают|зака́нчивал,зака́нчивала
+helfen|helfe,hilfst,hilft,helfen,helft,helfen|geholfen|h|помога́ть|помо́чь|помога́ю,помога́ешь,помога́ют|помога́л,помога́ла
+fragen|frage,fragst,fragt,fragen,fragt,fragen|gefragt|h|спра́шивать|спроси́ть|спра́шиваю,спра́шиваешь,спра́шивают|спра́шивал,спра́шивала
+antworten|antworte,antwortest,antwortet,antworten,antwortet,antworten|geantwortet|h|отвеча́ть|отве́тить|отвеча́ю,отвеча́ешь,отвеча́ют|отвеча́л,отвеча́ла
+warten|warte,wartest,wartet,warten,wartet,warten|gewartet|h|ждать|подожда́ть|жду,ждёшь,ждут|ждал,ждала́
+suchen|suche,suchst,sucht,suchen,sucht,suchen|gesucht|h|иска́ть|–|ищу́,и́щешь,и́щут|иска́л,иска́ла
+finden|finde,findest,findet,finden,findet,finden|gefunden|h|находи́ть|найти́|нахожу́,нахо́дишь,нахо́дят|находи́л,находи́ла
+schlafen|schlafe,schläfst,schläft,schlafen,schlaft,schlafen|geschlafen|h|спать|–|сплю,спишь,спят|спал,спала́
+aufstehen|stehe auf,stehst auf,steht auf,stehen auf,steht auf,stehen auf|aufgestanden|s|встава́ть|встать|встаю́,встаёшь,встаю́т|встава́л,встава́ла
+sitzen|sitze,sitzt,sitzt,sitzen,sitzt,sitzen|gesessen|s|сиде́ть|–|сижу́,сиди́шь,сидя́т|сиде́л,сиде́ла
+stehen|stehe,stehst,steht,stehen,steht,stehen|gestanden|s|стоя́ть|–|стою́,стои́шь,стоя́т|стоя́л,стоя́ла
+liegen|liege,liegst,liegt,liegen,liegt,liegen|gelegen|s|лежа́ть|–|лежу́,лежи́шь,лежа́т|лежа́л,лежа́ла
+kochen, vorbereiten|koche,kochst,kocht,kochen,kocht,kochen|gekocht|h|гото́вить|пригото́вить|гото́влю,гото́вишь,гото́вят|гото́вил,гото́вила
+spielen|spiele,spielst,spielt,spielen,spielt,spielen|gespielt|h|игра́ть|сыгра́ть|игра́ю,игра́ешь,игра́ют|игра́л,игра́ла
+singen|singe,singst,singt,singen,singt,singen|gesungen|h|петь|спеть|пою́,поёшь,пою́т|пел,пе́ла
+tanzen|tanze,tanzt,tanzt,tanzen,tanzt,tanzen|getanzt|h|танцева́ть|станцева́ть|танцу́ю,танцу́ешь,танцу́ют|танцева́л,танцева́ла
+schwimmen|schwimme,schwimmst,schwimmt,schwimmen,schwimmt,schwimmen|geschwommen|s|пла́вать|–|пла́ваю,пла́ваешь,пла́вают|пла́вал,пла́вала
+laufen, rennen|laufe,läufst,läuft,laufen,lauft,laufen|gelaufen|s|бе́гать|–|бе́гаю,бе́гаешь,бе́гают|бе́гал,бе́гала
+reisen|reise,reist,reist,reisen,reist,reisen|gereist|s|путеше́ствовать|–|путеше́ствую,путеше́ствуешь,путеше́ствуют|путеше́ствовал,путеше́ствовала
+fliegen|fliege,fliegst,fliegt,fliegen,fliegt,fliegen|geflogen|s|лете́ть|полете́ть|лечу́,лети́шь,летя́т|лете́л,лете́ла
+kommen (zu Fuss)|komme,kommst,kommt,kommen,kommt,kommen|gekommen|s|приходи́ть|прийти́|прихожу́,прихо́дишь,прихо́дят|приходи́л,приходи́ла
+ankommen (mit Fahrzeug)|komme an,kommst an,kommt an,kommen an,kommt an,kommen an|angekommen|s|приезжа́ть|прие́хать|приезжа́ю,приезжа́ешь,приезжа́ют|приезжа́л,приезжа́ла
+weggehen|gehe weg,gehst weg,geht weg,gehen weg,geht weg,gehen weg|weggegangen|s|уходи́ть|уйти́|ухожу́,ухо́дишь,ухо́дят|уходи́л,уходи́ла
+zurückkehren|kehre zurück,kehrst zurück,kehrt zurück,kehren zurück,kehrt zurück,kehren zurück|zurückgekehrt|s|возвраща́ться|верну́ться|возвраща́юсь,возвраща́ешься,возвраща́ются|возвраща́лся,возвраща́лась
+sich beschäftigen, Sport treiben|beschäftige mich,beschäftigst dich,beschäftigt sich,beschäftigen uns,beschäftigt euch,beschäftigen sich|sich beschäftigt|h|занима́ться|–|занима́юсь,занима́ешься,занима́ются|занима́лся,занима́лась
+zeigen|zeige,zeigst,zeigt,zeigen,zeigt,zeigen|gezeigt|h|пока́зывать|показа́ть|пока́зываю,пока́зываешь,пока́зывают|пока́зывал,пока́зывала
+erzählen|erzähle,erzählst,erzählt,erzählen,erzählt,erzählen|erzählt|h|расска́зывать|рассказа́ть|расска́зываю,расска́зываешь,расска́зывают|расска́зывал,расска́зывала
+erklären|erkläre,erklärst,erklärt,erklären,erklärt,erklären|erklärt|h|объясня́ть|объясни́ть|объясня́ю,объясня́ешь,объясня́ют|объясня́л,объясня́ла
+bringen|bringe,bringst,bringt,bringen,bringt,bringen|gebracht|h|приноси́ть|принести́|приношу́,прино́сишь,прино́сят|приноси́л,приноси́ла
+tragen|trage,trägst,trägt,tragen,tragt,tragen|getragen|h|носи́ть|–|ношу́,но́сишь,но́сят|носи́л,носи́ла
+schicken|schicke,schickst,schickt,schicken,schickt,schicken|geschickt|h|отправля́ть|отпра́вить|отправля́ю,отправля́ешь,отправля́ют|отправля́л,отправля́ла
+bekommen|bekomme,bekommst,bekommt,bekommen,bekommt,bekommen|bekommen|h|получа́ть|получи́ть|получа́ю,получа́ешь,получа́ют|получа́л,получа́ла
+verkaufen|verkaufe,verkaufst,verkauft,verkaufen,verkauft,verkaufen|verkauft|h|продава́ть|прода́ть|продаю́,продаёшь,продаю́т|продава́л,продава́ла
+vergessen|vergesse,vergisst,vergisst,vergessen,vergesst,vergessen|vergessen|h|забыва́ть|забы́ть|забыва́ю,забыва́ешь,забыва́ют|забыва́л,забыва́ла
+sich erinnern|erinnere mich,erinnerst dich,erinnert sich,erinnern uns,erinnert euch,erinnern sich|sich erinnert|h|по́мнить|–|по́мню,по́мнишь,по́мнят|по́мнил,по́мнила
+sich freuen|freue mich,freust dich,freut sich,freuen uns,freut euch,freuen sich|sich gefreut|h|ра́доваться|обра́доваться|ра́дуюсь,ра́дуешься,ра́дуются|ра́довался,ра́довалась
+lachen|lache,lachst,lacht,lachen,lacht,lachen|gelacht|h|смея́ться|засмея́ться|смею́сь,смеёшься,смею́тся|смея́лся,смея́лась
+weinen|weine,weinst,weint,weinen,weint,weinen|geweint|h|пла́кать|запла́кать|пла́чу,пла́чешь,пла́чут|пла́кал,пла́кала
+anrufen|rufe an,rufst an,ruft an,rufen an,ruft an,rufen an|angerufen|h|звони́ть|позвони́ть|звоню́,звони́шь,звоня́т|звони́л,звони́ла
+treffen, abholen|treffe,triffst,trifft,treffen,trefft,treffen|getroffen|h|встреча́ть|встре́тить|встреча́ю,встреча́ешь,встреча́ют|встреча́л,встреча́ла
+sich treffen|treffe mich,triffst dich,trifft sich,treffen uns,trefft euch,treffen sich|sich getroffen|h|встреча́ться|встре́титься|встреча́юсь,встреча́ешься,встреча́ются|встреча́лся,встреча́лась
+sterben|sterbe,stirbst,stirbt,sterben,sterbt,sterben|gestorben|s|умира́ть|умере́ть|умира́ю,умира́ешь,умира́ют|умира́л,умира́ла
+glauben|glaube,glaubst,glaubt,glauben,glaubt,glauben|geglaubt|h|ве́рить|пове́рить|ве́рю,ве́ришь,ве́рят|ве́рил,ве́рила
+hoffen|hoffe,hoffst,hofft,hoffen,hofft,hoffen|gehofft|h|наде́яться|–|наде́юсь,наде́ешься,наде́ются|наде́ялся,наде́ялась
+probieren, versuchen|probiere,probierst,probiert,probieren,probiert,probieren|probiert|h|про́бовать|попро́бовать|про́бую,про́буешь,про́буют|про́бовал,про́бовала
+waschen|wasche,wäschst,wäscht,waschen,wascht,waschen|gewaschen|h|мыть|помы́ть|мо́ю,мо́ешь,мо́ют|мыл,мы́ла
+aufräumen|räume auf,räumst auf,räumt auf,räumen auf,räumt auf,räumen auf|aufgeräumt|h|убира́ть|убра́ть|убира́ю,убира́ешь,убира́ют|убира́л,убира́ла
+bauen|baue,baust,baut,bauen,baut,bauen|gebaut|h|стро́ить|постро́ить|стро́ю,стро́ишь,стро́ят|стро́ил,стро́ила
+zeichnen|zeichne,zeichnest,zeichnet,zeichnen,zeichnet,zeichnen|gezeichnet|h|рисова́ть|нарисова́ть|рису́ю,рису́ешь,рису́ют|рисова́л,рисова́ла
+übersetzen|übersetze,übersetzt,übersetzt,übersetzen,übersetzt,übersetzen|übersetzt|h|переводи́ть|перевести́|перевожу́,перево́дишь,перево́дят|переводи́л,переводи́ла
+unterrichten|unterrichte,unterrichtest,unterrichtet,unterrichten,unterrichtet,unterrichten|unterrichtet|h|преподава́ть|–|преподаю́,преподаёшь,преподаю́т|преподава́л,преподава́ла
+sich ausruhen|ruhe mich aus,ruhst dich aus,ruht sich aus,ruhen uns aus,ruht euch aus,ruhen sich aus|sich ausgeruht|h|отдыха́ть|отдохну́ть|отдыха́ю,отдыха́ешь,отдыха́ют|отдыха́л,отдыха́ла
+sich anziehen|ziehe mich an,ziehst dich an,zieht sich an,ziehen uns an,zieht euch an,ziehen sich an|sich angezogen|h|одева́ться|оде́ться|одева́юсь,одева́ешься,одева́ются|одева́лся,одева́лась
+verlieren|verliere,verlierst,verliert,verlieren,verliert,verlieren|verloren|h|теря́ть|потеря́ть|теря́ю,теря́ешь,теря́ют|теря́л,теря́ла
+gewinnen|gewinne,gewinnst,gewinnt,gewinnen,gewinnt,gewinnen|gewonnen|h|выи́грывать|вы́играть|выи́грываю,выи́грываешь,выи́грывают|выи́грывал,выи́грывала
+wählen, aussuchen|wähle,wählst,wählt,wählen,wählt,wählen|gewählt|h|выбира́ть|вы́брать|выбира́ю,выбира́ешь,выбира́ют|выбира́л,выбира́ла
+gehen (regelmässig, hin und zurück)|gehe,gehst,geht,gehen,geht,gehen|gegangen|s|ходи́ть|–|хожу́,хо́дишь,хо́дят|ходи́л,ходи́ла
+fahren (regelmässig, hin und zurück)|fahre,fährst,fährt,fahren,fahrt,fahren|gefahren|s|е́здить|–|е́зжу,е́здишь,е́здят|е́здил,е́здила
+ändern, wechseln|ändere,änderst,ändert,ändern,ändert,ändern|geändert|h|меня́ть|поменя́ть|меня́ю,меня́ешь,меня́ют|меня́л,меня́ла
+wiederholen|wiederhole,wiederholst,wiederholt,wiederholen,wiederholt,wiederholen|wiederholt|h|повторя́ть|повтори́ть|повторя́ю,повторя́ешь,повторя́ют|повторя́л,повторя́ла
+rauchen|rauche,rauchst,raucht,rauchen,raucht,rauchen|geraucht|h|кури́ть|–|курю́,ку́ришь,ку́рят|кури́л,кури́ла
+fühlen|fühle,fühlst,fühlt,fühlen,fühlt,fühlen|gefühlt|h|чу́вствовать|почу́вствовать|чу́вствую,чу́вствуешь,чу́вствуют|чу́вствовал,чу́вствовала
+bitten|bitte,bittest,bittet,bitten,bittet,bitten|gebeten|h|проси́ть|попроси́ть|прошу́,про́сишь,про́сят|проси́л,проси́ла
+verzeihen|verzeihe,verzeihst,verzeiht,verzeihen,verzeiht,verzeihen|verziehen|h|проща́ть|прости́ть|проща́ю,проща́ешь,проща́ют|проща́л,проща́ла
+danken|danke,dankst,dankt,danken,dankt,danken|gedankt|h|благодари́ть|поблагодари́ть|благодарю́,благодари́шь,благодаря́т|благодари́л,благодари́ла
+zählen; meinen|zähle,zählst,zählt,zählen,zählt,zählen|gezählt|h|счита́ть|посчита́ть|счита́ю,счита́ешь,счита́ют|счита́л,счита́ла
+sich interessieren|interessiere mich,interessierst dich,interessiert sich,interessieren uns,interessiert euch,interessieren sich|sich interessiert|h|интересова́ться|–|интересу́юсь,интересу́ешься,интересу́ются|интересова́лся,интересова́лась
+sich beeilen|beeile mich,beeilst dich,beeilt sich,beeilen uns,beeilt euch,beeilen sich|sich beeilt|h|торопи́ться|поторопи́ться|тороплю́сь,торо́пишься,торо́пятся|торопи́лся,торопи́лась
+sich verspäten|verspäte mich,verspätest dich,verspätet sich,verspäten uns,verspätet euch,verspäten sich|sich verspätet|h|опа́здывать|опозда́ть|опа́здываю,опа́здываешь,опа́здывают|опа́здывал,опа́здывала
+stellen|stelle,stellst,stellt,stellen,stellt,stellen|gestellt|h|ста́вить|поста́вить|ста́влю,ста́вишь,ста́вят|ста́вил,ста́вила
+legen|lege,legst,legt,legen,legt,legen|gelegt|h|класть|положи́ть|кладу́,кладёшь,кладу́т|клал,кла́ла
+sich setzen|setze mich,setzt dich,setzt sich,setzen uns,setzt euch,setzen sich|sich gesetzt|h|сади́ться|сесть|сажу́сь,сади́шься,садя́тся|сади́лся,сади́лась
+schneiden|schneide,schneidest,schneidet,schneiden,schneidet,schneiden|geschnitten|h|ре́зать|разре́зать|ре́жу,ре́жешь,ре́жут|ре́зал,ре́зала
+krank sein|bin krank,bist krank,ist krank,sind krank,seid krank,sind krank|krank gewesen|s|боле́ть|заболе́ть|боле́ю,боле́ешь,боле́ют|боле́л,боле́ла
+sich unterhalten|unterhalte mich,unterhältst dich,unterhält sich,unterhalten uns,unterhaltet euch,unterhalten sich|sich unterhalten|h|разгова́ривать|–|разгова́риваю,разгова́риваешь,разгова́ривают|разгова́ривал,разгова́ривала
+raten, empfehlen|rate,rätst,rät,raten,ratet,raten|geraten|h|сове́товать|посове́товать|сове́тую,сове́туешь,сове́туют|сове́товал,сове́товала
+`;
+/* ---------- Hilfsfunktionen ---------- */
+const ACC='\u0301';
+function strip(s){return s.replace(/\u0301/g,'')}
+const VOW='аоуыэяёюие';
+
+/* ---------- Lautschrift (IPA) aus betonter Schreibung ---------- */
+const CL_PRO=new Set(['в','во','к','ко','с','со','у','о','об','обо','на','по','за','до','из','от','без','под','над','про','для','при','не','ни']);
+const CL_EN=new Set(['же','ли','бы','ль']);
+const NO_OGO=new Set(['много','немного','дорого','недорого','строго','убого','ого']);
+const RESPELL=[
+  [/^что/,'што'],[/что$/,'што'],
+  [/конечно/,'конешно'],[/скучн/,'скушн'],[/нарочно/,'нарошно'],
+  [/здравствуй/,'здраствуй'],[/чувств/,'чуств'],[/солнц/,'сонц'],[/сердц/,'серц'],
+  [/здн/,'зн'],[/стн/,'сн'],[/вств/,'ств'],
+  [/счастл/,'щасл'],[/сч/,'щ'],[/зч/,'щ'],[/жч/,'щ'],
+  [/([дт])ц/,'ц'],[/ться$/,'ца'],[/тся$/,'ца'],
+  [/^сегодня/,'севодня'],[/гк/,'хк'],[/чш/,'тш'],[/гч/,'хч'],
+  [/интернет/,'интэрнэт'],[/интерес/,'интэрес'],[/компьютер/,'компьютэр'],[/^кафе$/,'кафэ'],[/бизнесмен/,'бизнэсмэн'],[/бизнес/,'бизнэс'],
+  [/свитер/,'свитэр'],[/бутерброд/,'бутэрброд'],[/отель/,'отэль'],[/тест/,'тэст'],[/шоссе/,'шоссэ'],[/^ателье/,'ательэ'],[/модель/,'модэль'],[/кашне/,'кашнэ'],[/супермаркет/,'супэрмаркет'],
+];
+const HARD_ALWAYS='жшц',SOFT_ALWAYS='чщй';
+const CPH={б:'b',в:'v',г:'ɡ',д:'d',ж:'ʐ',з:'z',й:'j',к:'k',л:'l',м:'m',н:'n',п:'p',р:'r',с:'s',т:'t',ф:'f',х:'x',ц:'ts',ч:'tɕ',ш:'ʂ',щ:'ɕː'};
+const DEVOICE={b:'p',v:'f',ɡ:'k',d:'t',z:'s',ʐ:'ʂ'},VOICE={p:'b',f:'v',k:'ɡ',t:'d',s:'z',ʂ:'ʐ'};
+const VOICED_TRIG=new Set(['b','ɡ','d','z','ʐ']),VOICELESS=new Set(['p','f','k','t','s','ʂ','x','ts','tɕ','ɕː']);
+const SONOR=new Set(['r','l','j','v']);
+
+function ipaWord(word){
+  // 1) Betonung merken, Zeichen entfernen
+  let w=word.toLowerCase().replace(/[^а-яё\u0301]/g,'');
+  if(!w)return '';
+  let stressV=-1,vi=0;
+  for(let i=0;i<w.length;i++){
+    if(VOW.includes(w[i])){if(w[i+1]===ACC||(w[i]==='ё'&&stressV<0))stressV=vi;vi++}
+  }
+  w=w.replace(/\u0301/g,'');
+  const vcount=vi;
+  if(stressV<0&&vcount===1&&!word.unstressed)stressV=0;
+  // 2) Aussprache-Schreibung (gleiche Vokalzahl)
+  if(/(ого|его)$/.test(w)&&!NO_OGO.has(w)&&vcount>1)w=w.replace(/г(о)$/,'в$1');
+  for(const [re,rep] of RESPELL)w=w.replace(re,rep);
+  // 3) Segmente
+  const seg=[];let jNext=false;
+  const lastC=()=>{const s=seg[seg.length-1];return s&&s.t==='C'?s:null};
+  vi=0;
+  for(let i=0;i<w.length;i++){
+    const ch=w[i];
+    if(ch==='ь'){const c=lastC();if(c&&!HARD_ALWAYS.includes(c.l))c.soft=true;jNext=true;continue}
+    if(ch==='ъ'){jNext=true;continue}
+    if(VOW.includes(ch)){
+      const soft='яёюие'.includes(ch);
+      let c=lastC();
+      const startOrV=!seg.length||seg[seg.length-1].t==='V';
+      if((soft||ch==='о')&&jNext){if(!(ch==='о'&&!jNext))seg.push({t:'C',l:'й',soft:true});c=lastC()}
+      else if(soft&&startOrV&&ch!=='и'){seg.push({t:'C',l:'й',soft:true});c=lastC()}
+      jNext=false;
+      let base={а:'a',я:'a',о:'o',ё:'o',у:'u',ю:'u',ы:'ɨ',э:'e',е:'e',и:'i'}[ch];
+      let pal=false;
+      if(c){
+        if(HARD_ALWAYS.includes(c.l)){if(base==='i')base='ɨ'}
+        else if(soft){c.soft=true;pal=true}
+        else if(SOFT_ALWAYS.includes(c.l))pal=true;
+        if(c.soft||SOFT_ALWAYS.includes(c.l))pal=true;
+        if(ch==='ы')pal=false;
+      }
+      if(ch==='э')pal=false;
+      seg.push({t:'V',base,pal,e2:ch==='э',hard:c?HARD_ALWAYS.includes(c.l):false,idx:vi,stress:vi===stressV,init:!seg.length});
+      vi++;continue;
+    }
+    if(CPH[ch]){jNext=false;seg.push({t:'C',l:ch,soft:SOFT_ALWAYS.includes(ch)})}
+  }
+  // 4) Konsonanten-Phone
+  for(const s of seg)if(s.t==='C'){
+    let p=CPH[s.l];
+    if(s.l==='л')p=s.soft?'lʲ':'ɫ';
+    else if(s.soft&&!SOFT_ALWAYS.includes(s.l)&&!HARD_ALWAYS.includes(s.l))p+='ʲ';
+    s.p=p;
+  }
+  // 5) Stimmhaftigkeit: Auslaut und Angleichung (von rechts)
+  const baseOf=p=>p.replace('ʲ',''),soft=p=>p.endsWith('ʲ')?'ʲ':'';
+  for(let i=seg.length-1;i>=0;i--){
+    const s=seg[i];if(s.t!=='C')continue;
+    const b=baseOf(s.p),nx=seg[i+1];
+    if(!nx){if(DEVOICE[b])s.p=DEVOICE[b]+soft(s.p);continue}
+    if(nx.t==='C'){
+      const nb=baseOf(nx.p);
+      if(VOICELESS.has(nb)&&DEVOICE[b])s.p=DEVOICE[b]+soft(s.p);
+      else if(VOICED_TRIG.has(nb)&&VOICE[b])s.p=VOICE[b]+soft(s.p);
+    }
+  }
+  // 6) Vokale
+  const lastIdx=seg.length-1;
+  for(let i=0;i<seg.length;i++){
+    const s=seg[i];if(s.t!=='V')continue;
+    const prevC=i>0&&seg[i-1].t==='C'?seg[i-1]:null;
+    const afterSoft=s.pal||(prevC&&(prevC.l==='й'))||(i>0&&seg[i-1].t==='V'&&s.base==='i');
+    const final=i===lastIdx;
+    const pre=stressV>=0&&s.idx===stressV-1;
+    let v;
+    if(s.stress){
+      v={a:'a',o:'o',u:'u',ɨ:'ɨ',e:(afterSoft?'e':'ɛ'),i:'i'}[s.base];
+    }else{
+      switch(s.base){
+        case 'a':case 'o':
+          if(afterSoft)v=final?'ə':'ɪ';
+          else v=(s.init||pre)?'ɐ':'ə';
+          break;
+        case 'e':
+          if(s.init&&!afterSoft)v='ɪ';
+          else if(s.e2&&i>0&&seg[i-1].t==='V')v='ɛ';
+          else if(afterSoft)v=(final&&prevC&&prevC.l==='й')?'ə':'ɪ';
+          else v=final?'ə':'ɨ';
+          break;
+        case 'i':v=afterSoft||s.init?'ɪ':'ɨ';break;
+        case 'ɨ':v='ɨ';break;
+        case 'u':v='ʊ';break;
+      }
+    }
+    s.p=v;
+  }
+  // 7) Doppelkonsonanten
+  const out=[];
+  for(let i=0;i<seg.length;i++){
+    const s=seg[i],o=out[out.length-1];
+    if(s.t==='C'&&o&&o.t==='C'&&o.l===s.l){o.p=s.p;if((s.l==='н'||out.length===1)&&seg[i+1]&&seg[i+1].t==='V')o.p+='ː';continue}
+    if(s.t==='C'&&o&&o.t==='C'&&o.p===s.p){if(seg[i+1]&&seg[i+1].t==='V'&&!o.p.endsWith('ː'))o.p+='ː';continue}
+    out.push({...s});
+  }
+  // 8) Betonungszeichen vor die Silbe
+  let res='';
+  const sIdx=out.findIndex(s=>s.t==='V'&&s.stress);
+  let mark=-1;
+  if(sIdx>=0&&vcount>1){
+    let k=sIdx;while(k>0&&out[k-1].t==='C')k--;
+    const run=out.slice(k,sIdx);
+    if(k===0||run.length<=1)mark=k===0?0:sIdx-run.length;
+    else{
+      let st=sIdx-1;const b=x=>baseOf(x.p).replace('ː','');
+      const last=out[st];
+      if(st-1>=k){
+        const pv=out[st-1];
+        const OBS=x=>!['m','n','r','l','ɫ','j'].includes(x);
+        if(SONOR.has(b(last).replace('ɫ','l'))&&OBS(b(pv))&&b(pv)!==b(last))st--;
+        else if(['p','t','k','n','m'].includes(b(last))&&['s','z'].includes(b(pv)))st--;
+        else if(b(last)==='n'&&b(pv)==='m')st--;
+        if(st-1>=k&&st<sIdx-1&&['s','z'].includes(b(out[st-1])))st--;
+      }
+      mark=st;
+    }
+  }
+  out.forEach((s,i)=>{if(i===mark)res+='ˈ';res+=s.p});
+  return res;
+}
+function ipa(text){
+  if(/ [–—] /.test(text))return text.split(/ [–—] /).map(ipa).join(' – ');
+  const toks=text.replace(/[.,!?…:;«»"()–—]/g,' ').trim().split(/\s+/).filter(Boolean);
+  // Bindestrich: Partikel anhängen, sonst trennen
+  const words=[];
+  for(const t of toks){
+    const parts=t.split('-');
+    if(parts.length===2&&(/^(то|нибудь|либо|ка|таки)$/.test(strip(parts[1].toLowerCase()))||/^(по|во|кое)$/.test(strip(parts[0].toLowerCase()))))words.push(parts.join(''));
+    else words.push(...parts.filter(Boolean));
+  }
+  // Klitika verbinden
+  const nV=w=>[...strip(w.toLowerCase())].filter(c=>VOW.includes(c)).length;
+  const mono=w=>{const pl=strip(w.toLowerCase());if(w.includes(ACC)||pl.includes('ё')||nV(w)!==1||CL_PRO.has(pl)||CL_EN.has(pl))return w;return w.replace(/([аоуыэяюиеАОУЫЭЯЮИЕ])/,'$1'+ACC)};
+  const multi=words.length>1;const groups=[];
+  for(let i=0;i<words.length;i++){
+    const w=words[i],pl=strip(w.toLowerCase());
+    if(multi&&CL_EN.has(pl)&&groups.length){groups[groups.length-1]=mono(groups[groups.length-1])+w;continue}
+    if(multi&&CL_PRO.has(pl)&&i<words.length-1){
+      if(w.includes(ACC)){let g=w+words[i+1];i++;if(CL_PRO.has(strip(words[i].toLowerCase()))&&i<words.length-1){g+=words[i+1];i++}groups.push(g);continue}
+      let nx=mono(words[i+1]);if(/[бвгджзклмнпрстфхцчшщ]$/i.test(pl)){if(/^[яеёюЯЕЁЮ]/.test(nx))nx='ъ'+nx;else if(/^[иИ]/.test(nx))nx='ы'+nx.slice(1)}
+      words[i+1]=w+nx;continue}
+    groups.push(w);
+  }
+  return groups.map(g=>{const s=new String(g);return ipaWord(s)}).join(' ');
+}
+
+/* ---------- Genus ---------- */
+const GEN={m:'männlich',f:'weiblich',n:'sächlich',pl:'nur Mehrzahl'};
+function guessGender(w){
+  const s=strip(w.toLowerCase()).split(' ').pop();
+  if(/[ая]$/.test(s))return 'f';
+  if(/[оеё]$/.test(s))return 'n';
+  if(/ь$/.test(s))return '';
+  if(/(ый|ий|ой)$/.test(s))return 'm';
+  return 'm';
+}
+
+/* ---------- Verben ---------- */
+const VERBS=VERB_DATA.trim().split('\n').map(l=>{
+  const [inf,pres,part,aux,ipf,pf,pr,pa]=l.split('|');
+  return {inf,pres,part,aux,ipf,pf:pf==='–'?'':pf,present:pr==='–'?null:presForms(pr.split(',')),past:pastForms(pa.split(','))};
+});
+function refl(s){return /(ся|сь)$/.test(s)?[s.replace(/(ся|сь)$/,''),true]:[s,false]}
+function addRefl(s){return /[аеёиоуыэюя]\u0301?$/.test(s)?s+'сь':s+'ся'}
+function presForms(a){
+  if(a.length===6)return a;
+  const [ja,ty,oni]=a;const [b,r]=refl(ty);
+  const mk=e=>{const x=b.replace(/шь$/,e);return r?addRefl(x):x};
+  return [ja,ty,mk('т'),mk('м'),mk('те'),oni];
+}
+function pastForms(a){
+  if(a.length===4)return a;
+  const [m,f]=a;const [b,r]=refl(m);
+  let stem=b.replace(/л$/,'');
+  if(!stem.includes(ACC)&&!stem.includes('ё')){const i=Math.max(...[...stem].map((c,k)=>VOW.includes(c)?k:-1));if(i>=0)stem=stem.slice(0,i+1)+ACC+stem.slice(i+1)}
+  const mk=e=>{const x=stem+e;return r?addRefl(x):x};
+  return [m,f,mk('ло'),mk('ли')];
+}
+const RU_PRON=['я','ты','он','мы','вы','они́'];
+const DE_PRON=['ich','du','er','wir','ihr','sie'];
+const DE_TAG=['','','','','','(Pl.)'];
+const PAST_PRON=['он','она́','оно́','они́'];
+const PAST_DE=['er','sie','es','sie'];
+const PAST_TAG=['','(Sg.)','','(Pl.)'];
+const AUX={h:['hat','hat','hat','haben'],s:['ist','ist','ist','sind']};
+
+/* ---------- Kartenaufbau ---------- */
+const CARDS=[],CATS=[];
+const lvlOf=(i,n)=>{const r=i/n;return r<0.4?1:r<0.75?2:3};
+(function build(){
+  let cat=null,rows=[];
+  const flush=()=>{rows.forEach((k,i)=>k.lvl=lvlOf(i,rows.length));rows=[]};
+  for(const line of VOCAB.split('\n')){
+    const l=line.trim();if(!l)continue;
+    if(l.startsWith('#')){flush();const nm=l.slice(1).trim();cat={id:'c'+CATS.length,name:nm,n:0,phr:nm.startsWith('Phrasen')};CATS.push(cat);continue}
+    const [ru,de,pl,g]=l.split('|');
+    const k={id:cat.id+':'+strip(ru)+':'+de,cat:cat.id,ar:ru,de};
+    if(pl!==undefined){k.noun=1;if(pl&&pl!=='–')k.pl=pl;k.g=g||guessGender(ru)}
+    CARDS.push(k);rows.push(k);cat.n++;
+  }
+  flush();
+  const vl=i=>lvlOf(i,VERBS.length);
+  {const cat={id:'vg',name:'Verben – Grundform',n:0};CATS.push(cat);
+   VERBS.forEach((v,vi)=>{
+     CARDS.push({id:'vg:'+vi+':'+strip(v.ipf),vi,cat:'vg',ar:v.pf?v.ipf+' – '+v.pf:v.ipf,de:v.inf,tag:v.pf?'unvollendet – vollendet':'unvollendet',base:1,lvl:vl(vi)});cat.n++})}
+  {const cat={id:'vp',name:'Verben – Präsens',n:0,verb:true};CATS.push(cat);
+   VERBS.forEach((v,vi)=>{if(!v.present)return;
+     const de6=v.pres.split(',');
+     for(let p=0;p<6;p++){
+       CARDS.push({id:'vp:'+vi+':'+strip(v.ipf)+':'+p,vi,cat:'vp',ar:v.present[p],pron:RU_PRON[p],de:DE_PRON[p]+' '+de6[p],tag:DE_TAG[p],lemma:v.pf?v.ipf+' – '+v.pf:v.ipf,inf:v.inf,tense:'Präsens',lvl:vl(vi)});cat.n++;
+     }})}
+  {const cat={id:'vv',name:'Verben – Vergangenheit',n:0,verb:true};CATS.push(cat);
+   VERBS.forEach((v,vi)=>{
+     for(let p=0;p<4;p++){
+       CARDS.push({id:'vv:'+vi+':'+strip(v.ipf)+':'+p,vi,cat:'vv',ar:v.past[p],pron:PAST_PRON[p],de:PAST_DE[p]+' '+AUX[v.aux][p]+' '+v.part,tag:PAST_TAG[p],lemma:v.pf?v.ipf+' – '+v.pf:v.ipf,inf:v.inf,tense:'Vergangenheit',lvl:vl(vi)});cat.n++;
+     }})}
+})();
+{const grp=c=>c.phr?2:(c.id[0]==='v'?1:0);const o=CATS.slice();CATS.sort((a,b)=>grp(a)-grp(b)||o.indexOf(a)-o.indexOf(b))}
+
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* ---- Speicher ---- */
+const KEY='russKarten.v1';
+let store={p:{},s:{}};
+try{const r=localStorage.getItem(KEY);if(r)store=Object.assign(store,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+/* Übernahme des Fortschritts bei korrigierten Karten */
+const ID_MIGRATE={};
+{let ch=false;for(const [o,n] of Object.entries(ID_MIGRATE)){if(store.p[o]!==undefined){if(store.p[n]===undefined)store.p[n]=store.p[o];delete store.p[o];ch=true}}if(ch)save()}
+const box=id=>store.p[id];
+
+/* ---- Sprachausgabe ---- */
+let ruVoice=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^ru/i.test(v.lang));
+  ruVoice=vs.find(v=>/google|milena|natural|online/i.test(v.name))||vs[0]||null;
+  const n=$('#voiceNote');
+  if(n)n.textContent=ruVoice?`Aussprache über die Browser-Stimme «${ruVoice.name}». Auf jeder Karte zusätzlich Links zu Forvo (Muttersprachler-Aufnahmen) und Google Übersetzer.`
+    :'Dein Browser hat keine russische Stimme installiert. Nutze die Links zu Forvo (Muttersprachler-Aufnahmen) und Google Übersetzer auf jeder Karte – oder installiere in den Systemeinstellungen eine russische Sprachausgabe.';
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else pickVoice();
+/* Betonungszeichen und Auslassungspunkte entfernen – manche Stimmen lesen sie sonst falsch */
+const clean=t=>strip(t).replace(/…/g,'').replace(/\s+/g,' ').trim();
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window))return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(clean(text));
+    u.lang=ruVoice?ruVoice.lang:'ru-RU';if(ruVoice)u.voice=ruVoice;u.rate=.85;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const forvo=s=>'https://forvo.com/word/'+encodeURIComponent(clean(s).toLowerCase().replace(/[?!.,]/g,''))+'/#ru';
+const gtr=s=>'https://translate.google.com/?sl=ru&tl=de&op=translate&text='+encodeURIComponent(clean(s));
+
+/* ---- Tabs ---- */
+function route(){
+  const v=(location.hash||'#lernen').slice(1);
+  const view=['lernen','alphabet','grundlagen'].includes(v)?v:(v.startsWith('g-')?'grundlagen':'lernen');
+  $$('[data-view]').forEach(s=>s.hidden=s.id!=='v-'+view);
+  $$('header nav a').forEach(a=>{if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v.startsWith('g-')){const el=document.getElementById(v);if(el)el.scrollIntoView()}else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---- Dashboard ---- */
+const fmt=n=>n.toLocaleString('de-CH');
+function renderHome(){
+  const sel=new Set(store.s.cats||CATS.filter(c=>!c.verb&&!c.phr&&!c.id.startsWith('v')).slice(0,3).map(c=>c.id));
+  let tot=0,sure=0,begun=0,html='',grp=-1;
+  const G=c=>c.phr?2:c.id.startsWith('v')?1:0,GN=['Wortschatz','Verben','Phrasen'];
+  for(const c of CATS){
+    if(G(c)!==grp){grp=G(c);html+=`<li class="cgrp">${GN[grp]}</li>`}
+    const cs=CARDS.filter(k=>k.cat===c.id);let s=0,b=0;
+    for(const k of cs){const x=box(k.id);if(x>=3)s++;else if(x!==undefined)b++}
+    tot+=cs.length;sure+=s;begun+=b;
+    html+=`<li><div class="row"><input type="checkbox" class="cchk" value="${c.id}" ${sel.has(c.id)?'checked':''} aria-label="${esc(c.name)} auswählen"><button class="nm" data-browse="${c.id}">${esc(c.name.replace(/^Phrasen: /,''))}</button><span class="ct">${s} / ${cs.length}</span><span class="bar"><i class="s" style="width:${s/cs.length*100}%"></i><i class="b" style="width:${b/cs.length*100}%"></i></span></div></li>`;
+  }
+  $('#cats').innerHTML=html;
+  const words=CARDS.filter(k=>!k.pron&&!k.base&&!CATS.find(c=>c.id===k.cat).phr).length+VERBS.length;
+  $('#stats').innerHTML=[[fmt(words),'Wörter'],[fmt(tot),'Karten'],[fmt(sure),'sicher gelernt'],[fmt(begun),'begonnen']]
+    .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+  const st=store.s;
+  setNum(st.num);
+  for(const k of ['dir','har','ord','auto'])if(st[k]!=null){const r=document.querySelector(`input[name=${k}][value="${st[k]}"]`);if(r)r.checked=true}
+  if(Array.isArray(st.lvl))$$('input[name=lvl]').forEach(i=>i.checked=st.lvl.includes(+i.value));
+  updStart();
+}
+const getOpt=k=>document.querySelector(`input[name=${k}]:checked`).value;
+// Anzahl Karten: 10 / 25 / 50 oder eigene Zahl (leer = alle)
+function getNum(){const v=getOpt('num');if(v!=='c')return +v;const n=parseInt($('#numC').value,10);return n>0?n:0}
+function setNum(v){v=v==null?'50':String(v);const fix=['10','25','50'];
+  if(fix.includes(v)){document.querySelector(`input[name=num][value="${v}"]`).checked=true;return}
+  document.querySelector('input[name=num][value="c"]').checked=true;$('#numC').value=(+v>0)?String(+v):''}
+function selected(){return $$('#cats input.cchk:checked').map(i=>i.value)}
+const LVLN=['','Leicht','Mittel','Schwer'];
+function levels(){return $$('input[name=lvl]:checked').map(i=>+i.value)}
+function pool(){const s=new Set(selected()),l=new Set(levels());return CARDS.filter(k=>s.has(k.cat)&&l.has(k.lvl))}
+function updStart(){
+  const n=pool().length,num=getNum(),take=num?Math.min(num,n):n;
+  $('#start').disabled=!n;$('#start').textContent=n?`Lernen starten (${fmt(take)} Karten)`:(!levels().length?'Bitte Schwierigkeit wählen':!selected().length?'Bitte Kategorie wählen':'Keine Karten in dieser Auswahl');
+  $('#mstartBtn').disabled=!n;$('#mstartBtn').textContent=$('#start').textContent;
+  store.s.cats=selected();store.s.lvl=levels();for(const k of ['dir','har','ord','auto'])store.s[k]=getOpt(k);store.s.num=String(getNum());save();
+}
+$('#settings').addEventListener('change',updStart);
+$('#numC').addEventListener('focus',()=>{document.querySelector('input[name=num][value="c"]').checked=true;updStart()});
+$('#numC').addEventListener('input',()=>{document.querySelector('input[name=num][value="c"]').checked=true;updStart()});
+$('#cats').addEventListener('change',updStart);
+$('#all').onclick=()=>{$$('#cats input.cchk').forEach(i=>i.checked=true);updStart()};
+$('#none').onclick=()=>{$$('#cats input.cchk').forEach(i=>i.checked=false);updStart()};
+let resetArm=0;
+$('#reset').onclick=e=>{
+  if(Date.now()-resetArm<4000){store.p={};save();renderHome();e.target.textContent='Fortschritt zurückgesetzt';resetArm=0;setTimeout(()=>e.target.textContent='Fortschritt zurücksetzen',2500)}
+  else{resetArm=Date.now();e.target.textContent='Wirklich zurücksetzen? Nochmals klicken';setTimeout(()=>{if(resetArm)e.target.textContent='Fortschritt zurücksetzen'},4000)}
+};
+
+const APP_VERSION='1',APP_DATE='24.12.2026';
+$('#appver').textContent=`Version ${APP_VERSION} · Stand ${APP_DATE}`;
+
+/* ---- Handy: schwebender Start-Knopf, sobald der normale nicht sichtbar ist ---- */
+$('#mstartBtn').onclick=()=>$('#start').click();
+try{const io=new IntersectionObserver(es=>{for(const e of es)$('#mstart').classList.toggle('off',e.isIntersecting)});io.observe($('#start'))}catch(e){$('#mstart').classList.remove('off')}
+
+/* ---- Sichern / Import ---- */
+const bkMsg=(t,cls)=>{const m=$('#bkMsg');m.textContent=t;m.className='note'+(cls?' '+cls:'')};
+function exportJSON(){return JSON.stringify({app:'russisch-karteikarten',version:1,exportiert:new Date().toISOString(),karten:Object.keys(store.p).length,fortschritt:store.p,einstellungen:store.s},null,1)}
+const today=()=>new Date().toISOString().slice(0,10);
+let dlP=null;
+const getDl=()=>dlP||(dlP=(window.claude&&typeof window.claude.use==='function')?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null));
+getDl();
+$('#expFile').onclick=async()=>{
+  const name=`russisch-fortschritt-${today()}.json`,data=exportJSON();
+  const dl=await getDl();
+  if(dl){
+    try{await dl.save({filename:name,data});bkMsg(`«${name}» gespeichert.`,'ok')}
+    catch(e){const c=e&&e.code;bkMsg(c==='declined'?'Speichern abgebrochen.':c==='rate_limited'?'Bitte kurz warten und nochmals versuchen.':'Speichern als Datei ist hier nicht möglich – nutze «JSON kopieren».','err')}
+    return;
+  }
+  try{
+    const blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+    bkMsg(`«${name}» wird heruntergeladen. Falls nichts passiert, nutze «JSON kopieren».`);
+  }catch(e){bkMsg('Speichern als Datei ist hier nicht möglich – nutze «JSON kopieren».','err')}
+};
+$('#expCopy').onclick=async()=>{
+  const t=exportJSON();
+  try{await navigator.clipboard.writeText(t);bkMsg('JSON in die Zwischenablage kopiert. Füge es z. B. in eine Notiz oder Textdatei ein.','ok')}
+  catch(e){$('#impPaste').hidden=false;$('#impText').value=t;$('#impText').select();bkMsg('Kopieren wurde blockiert – der JSON-Text steht im Feld oben; markiere und kopiere ihn von Hand.','err')}
+};
+function importJSON(text){
+  let d;
+  try{d=JSON.parse(text)}catch(e){bkMsg('Das ist kein gültiges JSON.','err');return}
+  const prog=d&&(d.fortschritt||d.p);
+  if(!prog||typeof prog!=='object'||Array.isArray(prog)){bkMsg('In der Datei wurde kein Lernfortschritt gefunden.','err');return}
+  const valid=new Set(CARDS.map(k=>k.id));let n=0,skip=0;
+  const merge=$('#impMerge').checked,next=merge?Object.assign({},store.p):{};
+  for(const [id,v] of Object.entries(prog)){
+    const b=Number(v);
+    if(!valid.has(id)||!Number.isInteger(b)||b<0||b>5){skip++;continue}
+    next[id]=merge&&next[id]!==undefined?Math.max(next[id],b):b;n++;
+  }
+  store.p=next;
+  const st=d.einstellungen||d.s;
+  if(st&&typeof st==='object'&&!merge){for(const k of ['dir','har','num','ord','auto'])if(typeof st[k]==='string')store.s[k]=st[k];if(Array.isArray(st.cats))store.s.cats=st.cats.filter(c=>CATS.some(x=>x.id===c));if(Array.isArray(st.lvl))store.s.lvl=st.lvl}
+  save();renderHome();
+  bkMsg(`${n} Karten ${merge?'zusammengeführt':'importiert'}${skip?`, ${skip} unbekannte Einträge übersprungen`:''}.`,'ok');
+}
+$('#impFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>importJSON(String(r.result));r.onerror=()=>bkMsg('Die Datei konnte nicht gelesen werden.','err');r.readAsText(f);
+  e.target.value='';
+});
+$('#impFileBtn').onclick=()=>$('#impFile').click();
+$('#impPasteToggle').onclick=()=>{const el=$('#impPaste');el.hidden=!el.hidden;if(!el.hidden){$('#impText').value='';$('#impText').focus()}};
+$('#impTextBtn').onclick=()=>{const t=$('#impText').value.trim();if(t)importJSON(t);else bkMsg('Bitte zuerst JSON einfügen.','err')};
+
+/* ---- Wortliste ---- */
+let bCat=null;
+function stLabel(id){const x=box(id);return x===undefined?'<span class="st n">neu</span>':x>=3?'<span class="st s">sicher</span>':'<span class="st b">begonnen</span>'}
+const genLine=k=>k.noun?`${GEN[k.g]||''}`:'';
+function renderBrowse(){
+  const c=CATS.find(c=>c.id===bCat);if(!c)return;
+  const har=$('#bHar').checked,q=$('#bSearch').value.trim().toLowerCase(),qa=strip(q).replace(/ё/g,'е');
+  const A=t=>har?t:strip(t);
+  const norm=t=>strip(t).toLowerCase().replace(/ё/g,'е');
+  const say=t=>`<button class="mini" data-say="${esc(t)}" aria-label="Anhören">${SPK}</button>`;
+  const hit=k=>!q||k.de.toLowerCase().includes(q)||(k.inf||'').toLowerCase().includes(q)||norm(k.ar).includes(qa)||(k.pl&&norm(k.pl).includes(qa))||(k.lemma&&norm(k.lemma).includes(qa));
+  const cs=CARDS.filter(k=>k.cat===bCat&&hit(k));
+  let html='',last='';
+  for(const k of cs){
+    if(k.pron){
+      if(k.lemma!==last){last=k.lemma;html+=`<tr class="vh"><td><span class="ru" lang="ru">${esc(A(k.lemma))}</span></td><td>/${esc(ipa(k.lemma))}/</td><td>${esc(k.inf)}</td><td></td><td>${LVLN[k.lvl]}</td><td></td><td>${say(k.lemma)}</td></tr>`}
+      const full=k.pron+' '+k.ar;
+      html+=`<tr><td><span class="ru" lang="ru">${esc(A(full))}</span></td><td class="muted">/${esc(ipa(full))}/</td><td>${esc(k.de)} <span class="muted">${esc(k.tag||'')}</span></td><td></td><td></td><td>${stLabel(k.id)}</td><td>${say(full)}</td></tr>`;
+    }else{
+      const pl=k.pl?`<span class="ru" lang="ru">${esc(A(k.pl))}</span> <span class="muted">/${esc(ipa(k.pl))}/</span>`:'';
+      html+=`<tr><td><span class="ru" lang="ru">${esc(A(k.ar))}</span></td><td class="muted">/${esc(ipa(k.ar))}/</td><td>${esc(k.de)}${k.tag?` <span class="muted">${esc(k.tag)}</span>`:''}</td><td>${k.noun?`<span class="muted">${genLine(k)}</span>${pl?'<br>'+pl:''}`:''}</td><td class="muted">${LVLN[k.lvl]}</td><td>${stLabel(k.id)}</td><td>${say(k.ar)}${k.pl?' '+say(k.pl):''}</td></tr>`;
+    }
+  }
+  $('#bTable tbody').innerHTML=html||'<tr><td colspan="7" class="muted">Keine Treffer.</td></tr>';
+  $('#bCount').textContent=`${cs.length} von ${c.n} Karten`;
+}
+function openBrowse(id){
+  bCat=id;const c=CATS.find(c=>c.id===id);
+  $('#bTitle').textContent=c.name;$('#bSearch').value='';
+  $('#home').hidden=true;$('#browse').hidden=false;renderBrowse();window.scrollTo(0,0);
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-browse]');if(b)openBrowse(b.dataset.browse)});
+$('#bSearch').addEventListener('input',renderBrowse);
+$('#bHar').addEventListener('change',renderBrowse);
+$('#bBack').onclick=()=>{$('#browse').hidden=true;$('#home').hidden=false;renderHome()};
+$('#bTable').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
+$('#bLearn').onclick=()=>{
+  $('#browse').hidden=true;$('#home').hidden=false;renderHome();
+  $$('#cats input.cchk').forEach(i=>i.checked=i.value===bCat);$$('input[name=lvl]').forEach(i=>i.checked=true);updStart();$('#start').click();
+};
+
+/* ---- Lernmodus ---- */
+let deck=[],pos=0,flipped=false,right=0,wrong=[],opt={};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function rank(k){const x=box(k.id);return x===0?0:x===undefined?1:x+1}
+function begin(cards){
+  opt={dir:getOpt('dir'),har:getOpt('har')==='1',auto:getOpt('auto')==='1'};
+  deck=cards;pos=0;right=0;wrong=[];
+  $('#home').hidden=true;$('#done').hidden=true;$('#study').hidden=false;
+  window.scrollTo(0,0);show();$('#card').focus({preventScroll:true});
+}
+$('#start').onclick=()=>{
+  let c=shuffle(pool());
+  if(getOpt('ord')==='weak')c.sort((a,b)=>rank(a)-rank(b));
+  const n=getNum();if(n)c=c.slice(0,n);
+  begin(c);
+};
+function ruSize(t){const n=strip(t).length;return n>26?' l':n>13?' m':''}
+const fullOf=k=>k.pron?k.pron+' '+k.ar:k.ar;
+function ruFace(k,front){
+  const H=t=>opt.har?t:strip(t),full=fullOf(k);
+  const meta=front?`<span></span><span></span>`:k.pron?`<span>${esc(k.tense)} · ${LVLN[k.lvl]}</span><span class="ru" lang="ru">${esc(H(k.lemma))}</span>`:`<span>${esc(catName(k.cat))} · ${LVLN[k.lvl]}</span><span></span>`;
+  const nounLine=k.noun?`<div class="plw"><span class="gen">${GEN[k.g]||''}</span>${k.pl?`<span>· Mehrzahl</span><span class="ru" lang="ru">${esc(H(k.pl))}</span><span>/${esc(ipa(k.pl))}/</span><button class="mini" data-say="${esc(k.pl)}" aria-label="Mehrzahl anhören">${SPK}</button>`:''}</div>`:'';
+  return `<div class="meta">${meta}</div>
+  <div class="mid"><div class="big-ru ru${ruSize(full)}" lang="ru">${k.pron?`<span class="pron">${esc(H(k.pron))}</span> `:''}${esc(H(k.ar))}</div>${nounLine}</div>
+  <div class="foot"><div class="ipa">/${esc(ipa(full))}/</div>
+  <div class="aud"><button class="say" data-say="${esc(full)}">${SPK}Anhören</button><a href="${forvo(k.ar)}" target="_blank" rel="noopener">Forvo ↗</a><a href="${gtr(full)}" target="_blank" rel="noopener">Google ↗</a></div></div>`;
+}
+function deFace(k,front){
+  const meta=front?`<span></span><span></span>`:k.pron?`<span>${esc(k.tense)} · ${LVLN[k.lvl]}</span><span>${esc(k.inf)}</span>`:`<span>${esc(catName(k.cat))} · ${LVLN[k.lvl]}</span><span></span>`;
+  return `<div class="meta">${meta}</div><div class="mid"><div class="big-de">${esc(k.de)}${k.tag?`<small>${esc(k.tag)}</small>`:''}</div></div><div class="foot"></div>`;
+}
+const catName=id=>((CATS.find(c=>c.id===id)||{}).name||'').replace(/^Phrasen: /,'Phrasen · ');
+function show(){
+  const k=deck[pos];flipped=false;
+  const card=$('#card');card.classList.remove('flip');
+  const f=opt.dir==='ru'?ruFace(k,true):deFace(k,true),b=opt.dir==='ru'?deFace(k,false):ruFace(k,false);
+  $('#front').innerHTML=f;$('#back').innerHTML=b;
+  $('#cnt').textContent=`${pos+1} / ${deck.length}`;
+  $('#progBar').style.width=(pos/deck.length*100)+'%';
+  $('#ctrlFlip').hidden=false;$('#ctrlRate').hidden=true;
+  if(opt.auto&&opt.dir==='ru')speak(fullOf(k));
+}
+function flip(){
+  if(flipped)return;flipped=true;$('#card').classList.add('flip');
+  $('#ctrlFlip').hidden=true;$('#ctrlRate').hidden=false;
+  const k=deck[pos];if(opt.auto&&opt.dir==='de')speak(fullOf(k));
+}
+function rate(ok){
+  if(!flipped)return;
+  const k=deck[pos],x=box(k.id);
+  if(ok){store.p[k.id]=Math.min(5,(x||0)+1);right++}else{store.p[k.id]=0;wrong.push(k)}
+  save();pos++;
+  if(pos>=deck.length)finish();else show();
+}
+function finish(){
+  $('#study').hidden=true;$('#done').hidden=false;
+  $('#doneScore').textContent=`${right} / ${deck.length}`;
+  $('#doneText').textContent=wrong.length?`${wrong.length} Karte${wrong.length>1?'n':''} noch nicht gewusst.`:'Alle Karten gewusst.';
+  $('#againWrong').hidden=!wrong.length;
+}
+function home(){$('#study').hidden=true;$('#done').hidden=true;$('#browse').hidden=true;$('#home').hidden=false;renderHome()}
+$('#card').addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s){e.stopPropagation();speak(s.dataset.say);return}
+  if(e.target.closest('a')){e.stopPropagation();return}
+  flipped?null:flip();
+});
+$('#flipBtn').onclick=flip;
+$('#yesBtn').onclick=()=>rate(true);
+$('#noBtn').onclick=()=>rate(false);
+$('#quit').onclick=()=>{if(pos>0&&pos<deck.length){deck=deck.slice(0,pos);finish()}else home()};
+$('#againWrong').onclick=()=>begin(shuffle(wrong.slice()));
+$('#again').onclick=()=>$('#start').click();
+$('#toHome').onclick=home;
+document.addEventListener('keydown',e=>{
+  if($('#study').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k===' '||k==='Enter'){if(e.target.closest('button,a')&&e.target.id!=='card')return;e.preventDefault();flipped?rate(true):flip()}
+  else if(k==='ArrowLeft'||k==='1'){e.preventDefault();rate(false)}
+  else if(k==='ArrowRight'||k==='2'){e.preventDefault();rate(true)}
+  else if(k==='a'||k==='A'){speak(fullOf(deck[pos]))}
+  else if(k==='Escape')$('#quit').click();
+});
+
+/* ---- Alphabet ---- */
+// [Gross, klein, Name (ru), Laut-Beschreibung, IPA, Beispiel, Bedeutung, Gruppe]
+const LETTERS=[
+['А','а','а','a wie in «Mann»; unbetont dumpfer (ɐ, ə)','a','ма́ма','Mama',0],
+['Б','б','бэ','wie deutsches b; am Wortende p','b','брат','Bruder',2],
+['В','в','вэ','wie deutsches w; am Wortende und vor stimmlosen Konsonanten f','v','вода́','Wasser',1],
+['Г','г','гэ','wie deutsches g in «gut»; am Wortende k','ɡ','го́род','Stadt',2],
+['Д','д','дэ','wie deutsches d; am Wortende t','d','дом','Haus',2],
+['Е','е','е','je am Wortanfang und nach Vokal, sonst e mit weichem Konsonanten davor','je / ʲe','е́сли','wenn',1],
+['Ё','ё','ё','jo; immer betont (die Punkte werden oft weggelassen)','jo / ʲo','ёлка','Tannenbaum',2],
+['Ж','ж','жэ','stimmhaftes sch wie in «Garage»; immer hart','ʐ','жена́','Ehefrau',2],
+['З','з','зэ','stimmhaftes s wie in «Rose»','z','зима́','Winter',1],
+['И','и','и','i; macht den Konsonanten davor weich','i','и́мя','Vorname',1],
+['Й','й','и кра́ткое','j wie in «ja» («kurzes i»), steht nur nach Vokalen oder am Wortanfang','j','май','Mai',2],
+['К','к','ка','wie deutsches k, ohne Behauchung','k','кот','Kater',0],
+['Л','л','эль','hart: dunkles l (wie englisch «full»); weich: helles l','ɫ / lʲ','ла́мпа','Lampe',2],
+['М','м','эм','wie deutsches m','m','мир','Welt',0],
+['Н','н','эн','wie deutsches n – nicht mit H verwechseln','n','нос','Nase',1],
+['О','о','о','o; unbetont wie a oder dumpfes ə','o','окно́','Fenster',0],
+['П','п','пэ','wie deutsches p, ohne Behauchung','p','па́па','Papa',2],
+['Р','р','эр','gerolltes Zungenspitzen-r – nicht mit P verwechseln','r','рука́','Hand',1],
+['С','с','эс','stimmloses s wie in «Bus» – nicht mit C verwechseln','s','сок','Saft',1],
+['Т','т','тэ','wie deutsches t, ohne Behauchung','t','там','dort',0],
+['У','у','у','u wie in «gut» – nicht mit Y verwechseln','u','у́тро','Morgen',1],
+['Ф','ф','эф','wie deutsches f','f','фильм','Film',2],
+['Х','х','ха','ch wie in «Bach» – nicht mit X verwechseln','x','хлеб','Brot',1],
+['Ц','ц','цэ','z wie in «Zeit»; immer hart','ts','центр','Zentrum',2],
+['Ч','ч','че','tsch wie in «Tschüss», weich','tɕ','чай','Tee',2],
+['Ш','ш','ша','sch wie in «Schule», hart und dunkel','ʂ','шко́ла','Schule',2],
+['Щ','щ','ща','langes, weiches sch (wie «sch-ch» in «frisch-chen»)','ɕː','борщ','Borschtsch',2],
+['Ъ','ъ','твёрдый знак','Härtezeichen: kein eigener Laut; trennt Konsonant und folgenden Vokal (j wird hörbar)','–','объясня́ть','erklären',3],
+['Ы','ы','ы','dumpfes i, mit zurückgezogener Zunge (wie i mit u-Mundstellung, aber ungerundet)','ɨ','мы','wir',2],
+['Ь','ь','мя́гкий знак','Weichheitszeichen: kein eigener Laut; macht den Konsonanten davor weich','ʲ','мать','Mutter',3],
+['Э','э','э','offenes e wie in «Bett»; der Konsonant davor bleibt hart','ɛ','э́то','das',2],
+['Ю','ю','ю','ju am Wortanfang und nach Vokal, sonst u mit weichem Konsonanten davor','ju / ʲu','ю́бка','Rock',2],
+['Я','я','я','ja am Wortanfang und nach Vokal, sonst a mit weichem Konsonanten davor','ja / ʲa','я́блоко','Apfel',2],
+];
+const GRP=['wie im Deutschen','sieht bekannt aus, klingt anders','neues Zeichen','Zeichen ohne eigenen Laut'];
+$('#alpha').innerHTML=LETTERS.map(([U,l,nm,d,ip,ex,exde,g])=>`<div class="lt g${g}"><div class="g ru" lang="ru">${U}${l}</div>
+  <div class="n"><span class="ru" lang="ru">«${nm}»</span> <button class="mini" data-say="${nm}" aria-label="Name ${nm} anhören">${SPK}</button></div>
+  <div class="ipa" style="font-size:15px">/${ip}/</div>
+  <div class="f" title="Schreibschrift (kursiv)">${U}${l}</div>
+  <div class="d">${d}<span class="grpl">${GRP[g]}</span></div>
+  <div class="e"><span class="ru" lang="ru" style="font-size:20px">${ex}</span><span class="ipa" style="font-size:14px">/${ipa(ex)}/</span><span style="font-size:14px">${exde}</span><button class="mini" data-say="${ex}" aria-label="Beispiel anhören">${SPK}</button></div></div>`).join('');
+
+/* Beispiele mit Lautschrift und Ton anreichern */
+for(const el of $$('.ex')){
+  const ru=el.textContent.trim(),de=el.dataset.de||'';
+  el.innerHTML=`<span class="ru" lang="ru">${esc(ru)}</span><span class="tr">/${esc(ipa(ru))}/</span>${de?`<span class="de">${esc(de)}</span>`:''}<button class="mini" data-say="${esc(ru)}" aria-label="Anhören">${SPK}</button>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#v-alphabet [data-say],#v-grundlagen [data-say]');if(b)speak(b.dataset.say)});
+
+renderHome();route();
+}
+
+</script>
+<script>
+if('serviceWorker' in navigator&&/^https:|^http:\/\/localhost/.test(location.href)){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
